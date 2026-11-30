@@ -40,5 +40,11 @@ test('ItemBridge: a question with no ItemID shows a dash instead of a blank', as
   const noId = syntheticItemCsv.replace(',SYN-2,', ',,');
   expect(noId).not.toContain('SYN-2');
   await loadExam(page, openTool, noId);
-  await expect(idCells(page)).toHaveText(['SYN-1', '—', 'SYN-3']);
+  const missing = idCells(page).nth(1);
+  // Sighted faculty see a dash; screen-reader users hear "No ItemID".
+  await expect(missing.locator('[aria-hidden="true"]')).toHaveText('—');
+  await expect(missing.locator('.sr-only')).toHaveText('No ItemID');
+  await page.locator('#itemsTable [data-expand="2"]').click();
+  const stat = page.locator('#itemsTable .ib-detail-row .ib-stat', { hasText: 'ItemID' });
+  await expect(stat.locator('.sr-only')).toHaveText('No ItemID');
 });
