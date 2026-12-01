@@ -91,6 +91,24 @@ a { color: var(--ft-brand-700); }
 }
 .ft-upload-zone.is-dragging { border-color: var(--ft-brand-500); }
 
+/* "Where do I get this file?" help, placed just below an upload zone (never inside it,
+   because clicking the zone opens the file picker). Starts closed. */
+.ft-file-help { margin-top: var(--ft-space-4); border: 1px solid var(--ft-border); border-radius: var(--ft-radius-sm); background: var(--ft-surface); }
+.ft-file-help > summary {
+  display: flex; align-items: center; gap: var(--ft-space-2); min-height: 44px;
+  padding: var(--ft-space-2) var(--ft-space-4); cursor: pointer; list-style: none;
+  font-weight: 700; color: var(--ft-brand-700); border-radius: var(--ft-radius-sm);
+}
+.ft-file-help > summary::-webkit-details-marker { display: none; }
+.ft-file-help > summary::before { content: "▸"; display: inline-block; transition: transform .15s ease; }
+.ft-file-help[open] > summary::before { transform: rotate(90deg); }
+.ft-file-help > summary:focus-visible { outline: 3px solid var(--ft-brand-500); outline-offset: 2px; }
+.ft-file-help-body { padding: 0 var(--ft-space-4) var(--ft-space-4); color: var(--ft-text); line-height: 1.55; }
+.ft-file-help-body ol { margin: 0 0 var(--ft-space-3); padding-left: var(--ft-space-6); }
+.ft-file-help-body li + li { margin-top: var(--ft-space-1); }
+.ft-file-help-body p { margin: 0; color: var(--ft-text-muted); }
+@media (prefers-reduced-motion: reduce) { .ft-file-help > summary::before { transition: none; } }
+
 .ft-steps { display: flex; gap: 7px; flex: 1; justify-content: center; overflow: auto; }
 .ft-step {
   border: 1px solid transparent; background: transparent; color: var(--ft-text-muted);
