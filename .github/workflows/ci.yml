@@ -40,13 +40,13 @@ jobs:
           fi
       - run: npx playwright install --with-deps chromium
       - run: npm run validate:quick
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: facultybridge-build
           path: dist/
           if-no-files-found: error
           retention-days: 14
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: browser-smoke-results
@@ -73,7 +73,7 @@ jobs:
       - run: npm ci
       - run: npm run test:e2e
       # Retain synthetic reports even on success so retries/flakes stay visible.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: playwright-report
