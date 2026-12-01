@@ -4,7 +4,7 @@ import { test, expect } from './fixtures.js';
 
 const tools = [
   { id: 'exambridge', name: 'ExamBridge', choose: '#chooseBtn', notice: '#uploadError', mentions: /Export Type to Faculty Review/, wrongFile: /not a score or results report/ },
-  { id: 'itembridge', name: 'ItemBridge', choose: '#chooseFile', notice: '#uploadNotice', mentions: /Item Analysis/, wrongFile: /score report or grade export will not work/ },
+  { id: 'itembridge', name: 'ItemBridge', choose: '#chooseFile', notice: '#uploadNotice', mentions: /Answer Choice Text, and Categories/, wrongFile: /score report or grade export will not work/ },
 ];
 
 for (const tool of tools) {
