@@ -28,6 +28,18 @@
 <div class="upload" id="dropZone" tabindex="0" role="button" aria-label="Choose Brightspace roster CSV">
  <div><div class="uploadIcon">⇧</div><h3>Drop your Brightspace CSV here</h3><p class="sub">or choose a file from your computer</p><button class="btn primary ft-btn ft-btn-primary" id="chooseBtn" type="button">Choose CSV</button><div class="small" style="margin-top:12px">Supported: .csv</div></div>
 </div><input class="fileInput" id="fileInput" type="file" accept=".csv,text/csv"><div id="uploadStatus" aria-live="polite"></div>
+<details class="ft-file-help" id="fileHelp">
+  <summary>Where do I get this file?</summary>
+  <div class="ft-file-help-body">
+    <ol>
+      <li>In your Brightspace course, click <strong>Grades</strong>, then <strong>Export</strong>.</li>
+      <li>Under <strong>Key Field</strong>, choose <strong>Both</strong>. This adds the usernames Brightspace needs to import groups. Under <strong>User Details</strong>, check <strong>Last Name</strong> and <strong>First Name</strong>.</li>
+      <li>Under <strong>Choose Grades to Export</strong>, check the grade you want to balance groups by, if any. Click <strong>Export to CSV</strong> and save the file to this computer.</li>
+      <li>Drop the file above, or use <strong>Choose CSV</strong>.</li>
+    </ol>
+    <p>Choose Both under Key Field. With Org Defined ID alone, the file has no usernames and GroupBridge cannot make the Brightspace group import file. Use Export to CSV, not Export to Excel.</p>
+  </div>
+</details>
 <div class="actions"><button class="btn primary ft-btn ft-btn-primary" id="toConfig" disabled>Continue to Configure</button><button class="btn secondary ft-btn" id="resetBtn">Start Over</button></div>
 </section>
 

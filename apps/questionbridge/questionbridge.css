@@ -18,3 +18,5 @@
 /* Locked workflow stages match the shared disabled controls. */
 .ft-step:disabled { opacity: .5; cursor: not-allowed; }
 .qb-notice-actions{margin-top:var(--ft-space-2)}
+/* Upload column: the drop zone fills the column; the "Where do I get this file?" help sits below it. */
+.qb-upload-col{display:flex;flex-direction:column}.qb-upload-col>.qb-upload-zone{flex:1}

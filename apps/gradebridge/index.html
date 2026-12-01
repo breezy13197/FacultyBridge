@@ -66,6 +66,18 @@
           </div>
           <input id="examFile" type="file" accept=".csv,text/csv">
           <div id="examStatus" aria-live="polite"></div>
+          <details class="ft-file-help" id="examFileHelp">
+            <summary>Where do I get the ExamSoft file?</summary>
+            <div class="ft-file-help-body">
+              <ol>
+                <li>In ExamSoft, open the exam and click the <strong>Reporting/Scoring</strong> tab.</li>
+                <li>Choose <strong>Exam Taker Results</strong>.</li>
+                <li>Export the results as a <strong>CSV</strong> file and save it to this computer.</li>
+                <li>Drop the file above, or use <strong>Choose ExamSoft File</strong>.</li>
+              </ol>
+              <p>Use Exam Taker Results, not Item Analysis. Item Analysis is the report for ItemBridge. GradeBridge needs raw points, so a percentage-only export will not work.</p>
+            </div>
+          </details>
         </div>
         <div>
           <div class="drop" id="brightDrop" tabindex="0" role="button" aria-label="Choose Brightspace CSV file">
@@ -75,6 +87,18 @@
           </div>
           <input id="brightFile" type="file" accept=".csv,text/csv">
           <div id="brightStatus" aria-live="polite"></div>
+          <details class="ft-file-help" id="brightFileHelp">
+            <summary>Where do I get the Brightspace file?</summary>
+            <div class="ft-file-help-body">
+              <ol>
+                <li>In your Brightspace course, click <strong>Grades</strong>, then <strong>Export</strong>.</li>
+                <li>Under <strong>Key Field</strong>, choose <strong>Org Defined ID</strong>. Under <strong>Grade Values</strong>, check <strong>Points grade</strong>. Under <strong>User Details</strong>, check <strong>Last Name</strong> and <strong>First Name</strong>.</li>
+                <li>Under <strong>Choose Grades to Export</strong>, check the grade item for this exam. Click <strong>Export to CSV</strong> and save the file to this computer.</li>
+                <li>Drop the file above, or use <strong>Choose Brightspace File</strong>.</li>
+              </ol>
+              <p>Use Export to CSV, not Export to Excel. A class list copied from the Classlist page will not work.</p>
+            </div>
+          </details>
         </div>
       </div>
       <div class="privacy"><strong>Important:</strong> Upload the CSV files directly from ExamSoft and Brightspace. Do not open and re-save them in Excel before using GradeBridge.</div>
