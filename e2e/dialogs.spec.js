@@ -123,7 +123,7 @@ test('QuestionBridge: canceling a second upload says it was canceled, not parsed
 test('GradeBridge: manual decisions warn before leaving until the CSV is downloaded', async ({ page, openTool }) => {
   await openTool('gradebridge');
   await page.locator('#helpBtn').click();
-  const help = sharedDialog(page, 'How GradeBridge works');
+  const help = sharedDialog(page, 'GradeBridge quick start');
   await expect(help).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(help).toBeHidden();

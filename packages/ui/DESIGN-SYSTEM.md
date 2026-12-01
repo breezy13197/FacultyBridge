@@ -168,6 +168,8 @@ Every pop-up uses the shared `FTDialog` from `dialog.js` and the `.ft-dialog` st
 - **Typed input** (`FTDialog.prompt`): a visible field label, the current value prefilled, and a plain-language error shown in place when the value is not usable.
 - **Page pop-ups** (previews, settings, help): write `<dialog class="ft-dialog">` with `.ft-dialog-head`, an `h2.ft-dialog-title`, an × button marked `data-ft-dialog-close`, and optional `.ft-dialog-actions`; wire it with `FTDialog.manage()`. Add `.ft-dialog-wide` for previews.
 
+- **Quick start** (one per tool): a **Quick start** button in the header opens `<dialog class="ft-dialog ft-dialog-wide ft-quickstart">` titled "*Tool* quick start". Start with one `.ft-quickstart-intro` sentence saying what the tool does, then four `h3` sections in this order: **Before you start** (the files or setup needed), **Steps** (a numbered list that matches the screen's own step and button names), **Check the result** (what to compare after importing or exporting), and **If something looks wrong** (each common problem in bold, then what to do, ending with the support email). End with `.ft-dialog-actions` holding a **Print** button marked `data-ft-dialog-print` and **Close**. Print shows only the guide, in black on white, and should fit on one page. Keep it to about one printed page; detail belongs in the screen's own help.
+
 All pop-ups are announced to screen readers as dialogs, keep keyboard focus inside while open, close with Escape, the × button, or a click outside (all equal to Cancel), and return focus to the control that opened them.
 
 ## Opening inline details

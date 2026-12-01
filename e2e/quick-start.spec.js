@@ -1,0 +1,55 @@
+// Quick-start guide: a one-page pop-up opened from each tool's header.
+// Add a tool here when it gets its guide.
+import { test, expect } from './fixtures.js';
+
+const SECTIONS = ['Before you start', 'Steps', 'Check the result', 'If something looks wrong'];
+const tools = [
+  { id: 'gradebridge', name: 'GradeBridge', button: '#helpBtn', dialog: '#helpModal', mentions: /Grades → Enter Grades → Import/ },
+];
+
+for (const tool of tools) {
+  test(`${tool.name}: Quick start opens from the header with the standard sections`, async ({ page, openTool }) => {
+    await openTool(tool.id);
+    const button = page.locator(tool.button);
+    await expect(button).toHaveText('Quick start');
+    await button.click();
+    const guide = page.locator(tool.dialog);
+    await expect(guide).toBeVisible();
+    await expect(guide.locator('.ft-dialog-title')).toHaveText(`${tool.name} quick start`);
+    await expect(guide.locator('h3')).toHaveText(SECTIONS);
+    await expect(guide).toContainText(tool.mentions);
+    await page.keyboard.press('Escape');
+    await expect(guide).toBeHidden();
+    await expect(button).toBeFocused();
+  });
+
+  test(`${tool.name}: Print prints only the quick start`, async ({ page, openTool }) => {
+    await openTool(tool.id);
+    // Record the print request instead of opening the browser's print window.
+    await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed += 1; }; });
+    await page.locator(tool.button).click();
+    const guide = page.locator(tool.dialog);
+    await guide.getByRole('button', { name: 'Print' }).click();
+    expect(await page.evaluate(() => window.__printed)).toBe(1);
+
+    await page.emulateMedia({ media: 'print' });
+    await expect(guide).toBeVisible();
+    await expect(guide.locator('h3').first()).toBeVisible();
+    await expect(guide.getByRole('button', { name: 'Print' })).toBeHidden();
+    await expect(page.locator('main')).toBeHidden();
+
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    await page.emulateMedia({ media: 'screen' });
+    await expect(page.locator('html')).not.toHaveClass(/ft-print-dialog/);
+    await expect(page.locator('main')).toBeVisible();
+  });
+
+  test(`${tool.name}: the quick start fits a phone screen`, async ({ page, openTool }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await openTool(tool.id);
+    await page.locator(tool.button).click();
+    await expect(page.locator(tool.dialog)).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}

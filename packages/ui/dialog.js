@@ -140,6 +140,8 @@
       }
     });
     dialog.addEventListener('click', event => {
+      const printer = event.target.closest('[data-ft-dialog-print]');
+      if (printer && dialog.contains(printer)) { printDialog(dialog); return; }
       const closer = event.target.closest('[data-ft-dialog-close]');
       if (closer && dialog.contains(closer)) { controller.close(settings.dismissValue); return; }
       if (settings.dismissible && clickedOutside(dialog, event)) controller.close(settings.dismissValue);
@@ -149,6 +151,24 @@
 
     controllers.set(dialog, controller);
     return controller;
+  }
+
+  /*
+   * A button marked data-ft-dialog-print prints only this pop-up (for example a
+   * quick-start guide), not the page behind it. The print styles in
+   * components.css hide everything else while html.ft-print-dialog is set.
+   */
+  function printDialog(dialog) {
+    const root = document.documentElement;
+    const done = () => {
+      root.classList.remove('ft-print-dialog');
+      dialog.classList.remove('ft-print-target');
+      window.removeEventListener('afterprint', done);
+    };
+    root.classList.add('ft-print-dialog');
+    dialog.classList.add('ft-print-target');
+    window.addEventListener('afterprint', done);
+    window.print();
   }
 
   // Plain text only: blank lines become separate paragraphs, single line breaks are kept.
