@@ -135,7 +135,7 @@ Use a large, friendly drop zone with a dashed green-toned border, concise instru
 
 Whenever practical, pair upload with a paste/manual-entry alternative.
 
-When the file comes from another system (ExamSoft, Brightspace), add a closed "Where do I get this file?" panel below the drop zone and its error message: `<details class="ft-file-help">` with a `<summary>` and a `.ft-file-help-body` holding 3–5 numbered steps and one line naming the similar file that will not work. Keep it outside the drop zone, because clicking the zone opens the file picker. When one screen takes two files, put a panel under each upload box and name the file in the summary ("Where do I get the Brightspace file?").
+When faculty may not know which file or export to use (an ExamSoft or Brightspace export, or which Word file), add a closed "Where do I get this file?" panel (or "Which … file can I use?" when the question is which file rather than where) below the drop zone and its error message: `<details class="ft-file-help">` with a `<summary>` and a `.ft-file-help-body` holding 3–5 numbered steps and one line naming the similar file that will not work. Keep it outside the drop zone, because clicking the zone opens the file picker. When one screen takes two files, put a panel under each upload box and name the file in the summary ("Where do I get the Brightspace file?").
 
 ## Validation pattern
 

@@ -6,10 +6,10 @@ const WHERE = 'Where do I get this file?';
 const tools = [
   { id: 'exambridge', name: 'ExamBridge', help: '#fileHelp', summary: WHERE, choose: '#chooseBtn', notice: '#uploadError', mentions: /Export Type to Faculty Review/, wrongFile: /not a score or results report/ },
   { id: 'itembridge', name: 'ItemBridge', help: '#fileHelp', summary: WHERE, choose: '#chooseFile', notice: '#uploadNotice', mentions: /Answer Choice Text, and Categories/, wrongFile: /score report or grade export will not work/ },
-  { id: 'gradebridge', name: 'GradeBridge (ExamSoft file)', help: '#examFileHelp', summary: 'Where do I get the ExamSoft file?', choose: '#examDrop button', notice: '#examStatus', mentions: /Reporting\/Scoring tab/, wrongFile: /not Item Analysis/ },
+  { id: 'gradebridge', name: 'GradeBridge (ExamSoft file)', help: '#examFileHelp', summary: 'Where do I get the ExamSoft file?', choose: '#examDrop button', notice: '#examStatus', mentions: /Reporting\/Scoring tab/, wrongFile: /not Item\/Question Analysis/ },
   { id: 'gradebridge', name: 'GradeBridge (Brightspace file)', help: '#brightFileHelp', summary: 'Where do I get the Brightspace file?', choose: '#brightDrop button', notice: '#brightStatus', mentions: /Key Field, choose Org Defined ID/, wrongFile: /not Export to Excel/ },
-  { id: 'groupbridge', name: 'GroupBridge', help: '#fileHelp', summary: WHERE, choose: '#chooseBtn', notice: '#uploadStatus', mentions: /Key Field, choose Both/, wrongFile: /Org Defined ID alone, the file has no usernames/ },
-  { id: 'questionbridge', name: 'QuestionBridge', help: '#fileHelp', summary: 'Which question file can I use?', choose: '#chooseFile', notice: '#parseStatus', screen: 'upload', mentions: /Word template/, wrongFile: /PDF, a scanned page, or a score or results report will not work/ },
+  { id: 'groupbridge', name: 'GroupBridge', help: '#fileHelp', summary: WHERE, choose: '#chooseBtn', notice: '#uploadStatus', mentions: /Key Field, choose Both/, wrongFile: /Org Defined ID alone has no usernames/ },
+  { id: 'questionbridge', name: 'QuestionBridge', help: '#fileHelp', summary: 'Which question file can I use?', choose: '#chooseFile', notice: '#parseStatus', screen: 'upload', steps: 3, mentions: /Word template/, wrongFile: /PDF, a scanned page, or a score or results report will not work/ },
   { id: 'calendarbridge', name: 'CalendarBridge', help: '#fileHelp', summary: WHERE, choose: '#chooseFile', notice: '#uploadError', mentions: /Microsoft Word \(\.docx\)/, wrongFile: /PDF will not work/ },
   { id: 'syllabusbridge', name: 'SyllabusBridge', help: '#fileHelp', summary: WHERE, choose: '#choose', notice: '#uploadError', mentions: /Microsoft Word \(\.docx\)/, wrongFile: /PDF will not work/ },
 ];
@@ -37,9 +37,11 @@ for (const tool of tools) {
     await page.keyboard.press('Enter');
     await expect(help).toHaveAttribute('open', '');
     await expect(steps).toBeVisible();
-    await expect(steps.locator('ol > li')).toHaveCount(4);
+    await expect(steps.locator('ol > li')).toHaveCount(tool.steps ?? 4);
     await expect(steps).toContainText(tool.mentions);
     await expect(steps).toContainText(tool.wrongFile);
+    // A tool's own details{} styling must not change the shared panel's spacing.
+    await expect(help).toHaveCSS('padding-left', '0px');
     expect(pickerOpened).toBe(false);
 
     await page.keyboard.press('Enter');
