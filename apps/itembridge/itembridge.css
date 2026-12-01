@@ -333,3 +333,5 @@ body,button,input,select,textarea{font-family:var(--ft-font-sans,system-ui,-appl
 .ib-remove-exam { align-self:start; width:40px; height:40px; margin:var(--ft-space-1,.25rem) var(--ft-space-1,.25rem) 0 0; justify-self:start; padding:0; }
 /* ExamSoft ItemIDs stay on one line so each reads as a single code. */
 .ib-itemid-cell{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Shared "Where do I get this file?" help: --ib-400 is too faint on a light surface for a focus ring. */
+.ft-file-help > summary:focus-visible{outline-color:var(--ft-brand-700)!important;border-radius:var(--ft-radius-sm)!important}
