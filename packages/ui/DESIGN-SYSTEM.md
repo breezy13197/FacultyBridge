@@ -135,7 +135,7 @@ Use a large, friendly drop zone with a dashed green-toned border, concise instru
 
 Whenever practical, pair upload with a paste/manual-entry alternative.
 
-When the file comes from another system (ExamSoft, Brightspace), add a closed "Where do I get this file?" panel just below the drop zone: `<details class="ft-file-help">` with a `<summary>` and a `.ft-file-help-body` holding 3–5 numbered steps and one line naming the similar file that will not work. Keep it outside the drop zone, because clicking the zone opens the file picker.
+When the file comes from another system (ExamSoft, Brightspace), add a closed "Where do I get this file?" panel below the drop zone and its error message: `<details class="ft-file-help">` with a `<summary>` and a `.ft-file-help-body` holding 3–5 numbered steps and one line naming the similar file that will not work. Keep it outside the drop zone, because clicking the zone opens the file picker.
 
 ## Validation pattern
 

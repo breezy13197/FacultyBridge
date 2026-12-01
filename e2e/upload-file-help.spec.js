@@ -3,8 +3,8 @@
 import { test, expect } from './fixtures.js';
 
 const tools = [
-  { id: 'exambridge', name: 'ExamBridge', choose: '#chooseBtn', mentions: /Export or print the exam to Word/, wrongFile: /not a score or results report/ },
-  { id: 'itembridge', name: 'ItemBridge', choose: '#chooseFile', mentions: /Item Analysis/, wrongFile: /score report or grade export will not work/ },
+  { id: 'exambridge', name: 'ExamBridge', choose: '#chooseBtn', notice: '#uploadError', mentions: /Export or print the exam to Word/, wrongFile: /not a score or results report/ },
+  { id: 'itembridge', name: 'ItemBridge', choose: '#chooseFile', notice: '#uploadNotice', mentions: /Item Analysis/, wrongFile: /score report or grade export will not work/ },
 ];
 
 for (const tool of tools) {
@@ -32,6 +32,33 @@ for (const tool of tools) {
 
     await page.keyboard.press('Enter');
     await expect(steps).toBeHidden();
+    await page.keyboard.press('Space');
+    await expect(steps).toBeVisible();
+  });
+
+  test(`${tool.name}: the help's focus ring uses the strong identity color`, async ({ page, openTool }) => {
+    await openTool(tool.id);
+    await page.locator('#fileHelp summary').focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    const [ring, strong] = await page.locator('#fileHelp summary').evaluate(el => {
+      const probe = document.createElement('span');
+      probe.style.color = 'var(--ft-brand-700)';
+      el.append(probe);
+      const strong = getComputedStyle(probe).color;
+      probe.remove();
+      return [getComputedStyle(el).outlineColor, strong];
+    });
+    expect(ring).toBe(strong);
+  });
+
+  test(`${tool.name}: upload problems show above the help, next to the drop zone`, async ({ page, openTool }) => {
+    await openTool(tool.id);
+    const noticeFirst = await page.evaluate(sel => {
+      const notice = document.querySelector(sel), help = document.querySelector('#fileHelp');
+      return Boolean(notice.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }, tool.notice);
+    expect(noticeFirst).toBe(true);
   });
 
   test(`${tool.name}: the file picker still opens after using the help`, async ({ page, openTool }) => {
