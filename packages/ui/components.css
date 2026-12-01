@@ -93,7 +93,7 @@ a { color: var(--ft-brand-700); }
 
 /* "Where do I get this file?" help, placed just below an upload zone (never inside it,
    because clicking the zone opens the file picker). Starts closed. */
-.ft-file-help { margin-top: var(--ft-space-4); border: 1px solid var(--ft-border); border-radius: var(--ft-radius-sm); background: var(--ft-surface); }
+.ft-file-help { margin-top: var(--ft-space-4); padding: 0; border: 1px solid var(--ft-border); border-radius: var(--ft-radius-sm); background: var(--ft-surface); }
 .ft-file-help > summary {
   display: flex; align-items: center; gap: var(--ft-space-2); min-height: 44px;
   padding: var(--ft-space-2) var(--ft-space-4); cursor: pointer; list-style: none;
