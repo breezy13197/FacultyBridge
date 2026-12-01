@@ -159,17 +159,25 @@
    * components.css hide everything else while html.ft-print-dialog is set.
    */
   function printDialog(dialog) {
-    const root = document.documentElement;
-    const done = () => {
-      root.classList.remove('ft-print-dialog');
-      dialog.classList.remove('ft-print-target');
-      window.removeEventListener('afterprint', done);
-    };
-    root.classList.add('ft-print-dialog');
-    dialog.classList.add('ft-print-target');
-    window.addEventListener('afterprint', done);
+    markPrintTarget(dialog);
     window.print();
   }
+  function clearPrintTarget() {
+    document.documentElement.classList.remove('ft-print-dialog');
+    document.querySelectorAll('.ft-print-target').forEach(el => el.classList.remove('ft-print-target'));
+  }
+  function markPrintTarget(dialog) {
+    clearPrintTarget();
+    document.documentElement.classList.add('ft-print-dialog');
+    dialog.classList.add('ft-print-target');
+  }
+  // The browser's own Print (Ctrl/Cmd+P) while a quick start is open prints just the guide.
+  window.addEventListener('beforeprint', () => {
+    if (document.querySelector('.ft-print-target')) return;
+    const guide = document.querySelector('dialog.ft-quickstart[open]');
+    if (guide) markPrintTarget(guide);
+  });
+  window.addEventListener('afterprint', clearPrintTarget);
 
   // Plain text only: blank lines become separate paragraphs, single line breaks are kept.
   function textBlock(message) {

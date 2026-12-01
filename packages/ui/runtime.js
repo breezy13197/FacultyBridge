@@ -76,6 +76,14 @@
     note.append('Need help or found a problem? Email ', link, '. Mention ', strong,
       ' and what you were doing. Please don\'t send student names, IDs, grades, or exam questions.');
     document.body.appendChild(note);
+    // Guides (quick start) write <span data-ft-support-email>fallback text</span>;
+    // show the real address there too, so it survives printing.
+    document.querySelectorAll('[data-ft-support-email]').forEach(slot => {
+      const address = document.createElement('a');
+      address.href = link.href;
+      address.textContent = build.support.email;
+      slot.replaceChildren(address);
+    });
   }
   const label = document.createElement('span');
   label.className = 'ft-build-label';

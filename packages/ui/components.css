@@ -173,10 +173,10 @@ div.ft-dialog[open] { position: fixed; inset: 0; z-index: 80; height: fit-conten
 .ft-quickstart ol, .ft-quickstart ul { margin: 0; padding-left: var(--ft-space-6); line-height: 1.55; }
 .ft-quickstart li + li { margin-top: var(--ft-space-1); }
 .ft-quickstart p { line-height: 1.55; }
-/* Printing a pop-up (data-ft-dialog-print): show only that pop-up, flowing across pages. */
+/* Printing a pop-up (data-ft-dialog-print): show only that pop-up, black on white. */
 @media print {
-  /* Smaller type and tighter lines so a quick start fits on one printed page. */
-  html.ft-print-dialog { font-size: 12.5px; }
+  /* Quick start only: smaller type and tighter lines so it fits on one printed page. */
+  html.ft-print-dialog:has(.ft-quickstart.ft-print-target) { font-size: 12.5px; }
   html.ft-print-dialog, html.ft-print-dialog body { background: #fff !important; color-scheme: light; }
   /* Black text on white in either theme: dark-theme colors are too light on paper. */
   html.ft-print-dialog .ft-print-target, html.ft-print-dialog .ft-print-target * { color: #000 !important; }

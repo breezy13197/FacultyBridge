@@ -18,6 +18,9 @@ for (const tool of tools) {
     await expect(guide.locator('.ft-dialog-title')).toHaveText(`${tool.name} quick start`);
     await expect(guide.locator('h3')).toHaveText(SECTIONS);
     await expect(guide).toContainText(tool.mentions);
+    // The real support address is filled in, so it also appears on paper.
+    const email = await page.locator('.ft-support a').textContent();
+    await expect(guide.locator('[data-ft-support-email] a')).toHaveText(email);
     await page.keyboard.press('Escape');
     await expect(guide).toBeHidden();
     await expect(button).toBeFocused();
@@ -29,18 +32,30 @@ for (const tool of tools) {
     await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed += 1; }; });
     await page.locator(tool.button).click();
     const guide = page.locator(tool.dialog);
-    await guide.getByRole('button', { name: 'Print' }).click();
+    await guide.getByRole('button', { name: 'Print guide' }).click();
     expect(await page.evaluate(() => window.__printed)).toBe(1);
 
     await page.emulateMedia({ media: 'print' });
     await expect(guide).toBeVisible();
     await expect(guide.locator('h3').first()).toBeVisible();
-    await expect(guide.getByRole('button', { name: 'Print' })).toBeHidden();
+    await expect(guide.getByRole('button', { name: 'Print guide' })).toBeHidden();
     await expect(page.locator('main')).toBeHidden();
 
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({ media: 'screen' });
     await expect(page.locator('html')).not.toHaveClass(/ft-print-dialog/);
+    await expect(page.locator('main')).toBeVisible();
+  });
+
+  test(`${tool.name}: the browser's own Print prints just the open quick start`, async ({ page, openTool }) => {
+    await openTool(tool.id);
+    await page.locator(tool.button).click();
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('main')).toBeHidden();
+    await expect(page.locator(tool.dialog)).toBeVisible();
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    await page.emulateMedia({ media: 'screen' });
     await expect(page.locator('main')).toBeVisible();
   });
 
