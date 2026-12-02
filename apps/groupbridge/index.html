@@ -18,7 +18,7 @@
   <nav class="steps ft-steps" aria-label="Workflow">
     <button class="step active ft-step" data-step="1">1 Upload</button><button class="step ft-step" data-step="2">2 Configure</button><button class="step ft-step" data-step="3">3 Groups</button><button class="step ft-step" data-step="4">4 Export</button>
   </nav>
-  <div class="util"><button class="iconbtn ft-icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button></div>
+  <div class="util"><button class="btn secondary ft-btn" type="button" id="quickStartBtn" data-ft-dialog-open="quickStart">Quick start</button><button class="iconbtn ft-icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button></div>
 </header>
 <main class="main">
 <section class="hero"><div><div class="eyebrow ft-eyebrow">Balanced student groups</div><h1>Turn a Brightspace roster into groups you can actually use.</h1><p>Choose a size, balance by a grade if you want, keep specific students together or apart, review the result, then export group enrollments for Brightspace.</p></div><div class="privacy">Processed locally in your browser.<br>Nothing is uploaded to a server.</div></section>
@@ -84,5 +84,42 @@
 <script src="../../packages/ui/runtime.js"></script>
 <script src="../../packages/ui/dialog.js"></script>
 <script src="groupbridge.js"></script>
+
+<dialog class="ft-dialog ft-dialog-wide ft-quickstart" id="quickStart" aria-labelledby="quickStartTitle">
+  <div class="ft-dialog-head"><h2 class="ft-dialog-title" id="quickStartTitle">GroupBridge quick start</h2><button class="ft-icon-btn ft-dialog-close" type="button" data-ft-dialog-close aria-label="Close">×</button></div>
+  <p class="ft-quickstart-intro">GroupBridge turns a Brightspace roster into student groups, random or balanced by a grade, and makes a file that enrolls students in those groups in Brightspace. Everything is processed on this computer.</p>
+
+  <h3>Before you start</h3>
+  <ul>
+    <li><strong>Brightspace roster:</strong> a grade export (CSV) with <strong>Key Field</strong> set to <strong>Both</strong>, so it includes usernames. To balance by a grade, include that grade item.</li>
+    <li><strong>Groups in Brightspace:</strong> create the group category and the groups first. You'll need each group's code.</li>
+  </ul>
+  <p>The upload screen's <strong>Where do I get this file?</strong> panel has the export steps.</p>
+
+  <h3>Steps</h3>
+  <ol>
+    <li><strong>Upload.</strong> Drop the file or use <strong>Choose CSV</strong>. Check the number of students loaded, then click <strong>Continue to Configure</strong>.</li>
+    <li><strong>Configure.</strong> Choose <strong>Number of groups</strong> or <strong>Students per group</strong>. Choose <strong>Balanced</strong> (then a <strong>Balance by</strong> column) or <strong>Random</strong>. To keep two students together or apart, use <strong>+ Add constraint</strong>. Click <strong>Generate Groups</strong>.</li>
+    <li><strong>Groups.</strong> Move or swap students if needed, or click <strong>Regenerate</strong> for a new arrangement. Click <strong>Continue to Export</strong>.</li>
+    <li><strong>Export.</strong> Type each group's Brightspace code, then click <strong>Download Brightspace Import CSV</strong>. <strong>Export PDF</strong> makes a printable roster (leave the balancing values unchecked for a copy students see), and <strong>Download Group List</strong> makes a spreadsheet.</li>
+    <li><strong>Import into Brightspace.</strong> Upload the downloaded file with Brightspace's group enrollment import.</li>
+  </ol>
+
+  <h3>Check the result</h3>
+  <ul>
+    <li>In Brightspace, each group should have the same students as GroupBridge's Groups screen.</li>
+    <li>Every student should be in exactly one group. Students without a username can't be imported; GroupBridge lists them.</li>
+  </ul>
+
+  <h3>If something looks wrong</h3>
+  <ul>
+    <li><strong>GroupBridge says students have no username:</strong> export the roster again with <strong>Key Field</strong> set to <strong>Both</strong>.</li>
+    <li><strong>Some students have no grade to balance by:</strong> they are still placed in groups and marked. Check them on the Groups screen.</li>
+    <li><strong>Brightspace rejects the import:</strong> check that each group code matches Brightspace exactly.</li>
+    <li><strong>Still stuck?</strong> Email <span data-ft-support-email>the support address at the bottom of the GroupBridge page</span>. Don't include student names, IDs, grades, or exam questions.</li>
+  </ul>
+
+  <div class="ft-dialog-actions"><button class="ft-btn" type="button" data-ft-dialog-print>Print guide</button><button class="ft-btn ft-btn-primary" type="button" data-ft-dialog-close>Close</button></div>
+</dialog>
 </body>
 </html>

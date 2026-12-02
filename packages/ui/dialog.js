@@ -351,6 +351,20 @@
   window.FTDialog = Object.freeze({ manage, open, confirm, alert, prompt });
 
   /*
+   * A button marked data-ft-dialog-open="<dialog id>" opens that page pop-up,
+   * with no tool script needed (used for each tool's Quick start guide, so the
+   * protected tool scripts stay unchanged).
+   */
+  document.addEventListener('click', event => {
+    const opener = event.target instanceof Element ? event.target.closest('[data-ft-dialog-open]') : null;
+    if (!opener) return;
+    const target = document.getElementById(opener.dataset.ftDialogOpen);
+    if (!target) return;
+    event.preventDefault();
+    manage(target).open(opener);
+  });
+
+  /*
    * Unsaved-work warning. When any registered check reports unsaved work,
    * closing, refreshing, or leaving the page shows the browser's standard
    * "Leave site? Changes you made may not be saved." question. Browsers do

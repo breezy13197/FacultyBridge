@@ -5,6 +5,12 @@ import { test, expect } from './fixtures.js';
 const SECTIONS = ['Before you start', 'Steps', 'Check the result', 'If something looks wrong'];
 const tools = [
   { id: 'gradebridge', name: 'GradeBridge', button: '#helpBtn', dialog: '#helpModal', mentions: /Grades → Enter Grades → Import/ },
+  { id: 'exambridge', name: 'ExamBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Faculty Review/ },
+  { id: 'itembridge', name: 'ItemBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Item\/Question Analysis/ },
+  { id: 'questionbridge', name: 'QuestionBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Parse pasted questions/ },
+  { id: 'groupbridge', name: 'GroupBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Key Field set to Both/ },
+  { id: 'syllabusbridge', name: 'SyllabusBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Export edited Word syllabus/ },
+  { id: 'calendarbridge', name: 'CalendarBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Compare revised syllabus/ },
 ];
 
 for (const tool of tools) {
@@ -39,12 +45,12 @@ for (const tool of tools) {
     await expect(guide).toBeVisible();
     await expect(guide.locator('h3').first()).toBeVisible();
     await expect(guide.getByRole('button', { name: 'Print guide' })).toBeHidden();
-    await expect(page.locator('main')).toBeHidden();
+    await expect(page.locator('.ft-topbar').first()).toBeHidden();
 
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({ media: 'screen' });
     await expect(page.locator('html')).not.toHaveClass(/ft-print-dialog/);
-    await expect(page.locator('main')).toBeVisible();
+    await expect(page.locator('.ft-topbar').first()).toBeVisible();
   });
 
   test(`${tool.name}: the browser's own Print prints just the open quick start`, async ({ page, openTool }) => {
@@ -52,11 +58,11 @@ for (const tool of tools) {
     await page.locator(tool.button).click();
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
     await page.emulateMedia({ media: 'print' });
-    await expect(page.locator('main')).toBeHidden();
+    await expect(page.locator('.ft-topbar').first()).toBeHidden();
     await expect(page.locator(tool.dialog)).toBeVisible();
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({ media: 'screen' });
-    await expect(page.locator('main')).toBeVisible();
+    await expect(page.locator('.ft-topbar').first()).toBeVisible();
   });
 
   test(`${tool.name}: the quick start fits a phone screen`, async ({ page, openTool }) => {

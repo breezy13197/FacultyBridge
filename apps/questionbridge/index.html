@@ -20,7 +20,7 @@
   <nav class="ft-steps" aria-label="QuestionBridge workflow">
     <button class="ft-step is-active" data-screen="home">Home</button><button class="ft-step" data-screen="upload">1 Upload</button><button class="ft-step" data-screen="review" disabled>2 Review</button><button class="ft-step" data-screen="validate" disabled>3 Validate</button><button class="ft-step" data-screen="export" disabled>4 Export</button>
   </nav>
-  <div class="qb-actions"><button class="ft-icon-btn" id="themeBtn" title="Toggle dark mode">◐</button><button class="ft-btn" id="openProjectBtn">Open</button><button class="ft-btn" id="saveProject"><span class="qb-action-label">Save project</span> ↓</button><input type="file" id="projectInput" accept=".questionbridge,application/json" hidden></div>
+  <div class="qb-actions"><button class="ft-btn" type="button" id="quickStartBtn" data-ft-dialog-open="quickStart">Quick start</button><button class="ft-icon-btn" id="themeBtn" title="Toggle dark mode">◐</button><button class="ft-btn" id="openProjectBtn">Open</button><button class="ft-btn" id="saveProject"><span class="qb-action-label">Save project</span> ↓</button><input type="file" id="projectInput" accept=".questionbridge,application/json" hidden></div>
 </header>
 <div id="autosaveBanner" class="ft-notice ft-notice-warning" style="max-width:1440px;margin:12px auto 0;display:none"><b>Autosave is unavailable.</b> This browser is not keeping a copy of your work. Use “Save project” to keep it.</div><div id="restoredBanner" class="ft-notice ft-notice-info" style="max-width:1440px;margin:12px auto 0;display:none"><span id="restoredText"></span> <button class="ft-btn" id="dismissRestore" style="margin-left:10px;padding:5px 9px">Dismiss</button> <button class="ft-btn" id="freshAfterRestore" style="margin-left:6px;padding:5px 9px">Start fresh</button></div>
 <main>
@@ -70,5 +70,42 @@ D. Threonine"></textarea></div><button class="ft-btn ft-btn-primary" id="parsePa
 <script src="../../vendor/jszip-3.10.1.min.js"></script>
 <script src="questionbridge.js"></script>
 <script src="navigation.js"></script>
+
+<dialog class="ft-dialog ft-dialog-wide ft-quickstart" id="quickStart" aria-labelledby="quickStartTitle">
+  <div class="ft-dialog-head"><h2 class="ft-dialog-title" id="quickStartTitle">QuestionBridge quick start</h2><button class="ft-icon-btn ft-dialog-close" type="button" data-ft-dialog-close aria-label="Close">×</button></div>
+  <p class="ft-quickstart-intro">QuestionBridge turns a Word or text question bank, or an export from Brightspace, legacy ExamSoft, Kahoot, or Poll Everywhere, into import files for any of those four. You review every question before download.</p>
+
+  <h3>Before you start</h3>
+  <ul>
+    <li><strong>Your questions:</strong> a Word file (easiest with the <strong>Word template</strong> on the upload screen), pasted text, or a file exported from one of the four systems.</li>
+    <li>Mark each correct answer with an asterisk before its letter, for example *B., or choose your own marking under <strong>How are correct answers marked?</strong></li>
+  </ul>
+  <p>Your work is saved in this browser on this computer. On a shared computer, use <strong>Clear saved work from this computer</strong> when you finish.</p>
+
+  <h3>Steps</h3>
+  <ol>
+    <li><strong>Upload.</strong> Drop the file or use <strong>Choose file</strong>. Or paste questions into the <strong>Or paste question text</strong> box and click <strong>Parse pasted questions</strong>.</li>
+    <li><strong>Review.</strong> Check each question's stem, answers, and correct answer, and set its type and points under <strong>Question settings</strong>. Look closely at any question not marked High confidence. Use <strong>Save &amp; Next</strong> to move on.</li>
+    <li><strong>Validate.</strong> Under <strong>Validate for</strong>, choose where the questions are going. Errors block that destination; warnings say what will change or be left out.</li>
+    <li><strong>Export.</strong> Use <strong>Preview</strong>, then <strong>Download</strong> for each destination. Each one shows its own import steps. To keep an editable copy, click <strong>Save .questionbridge project</strong>.</li>
+  </ol>
+
+  <h3>Check the result</h3>
+  <ul>
+    <li>The export screen says how many questions will be included. Compare that with your question bank.</li>
+    <li>After importing, open a few questions in the destination and check the correct answers and points.</li>
+  </ul>
+
+  <h3>If something looks wrong</h3>
+  <ul>
+    <li><strong>Fewer questions than expected:</strong> start each question with a number (1.) and each answer with a letter (A.), or use the Word template.</li>
+    <li><strong>Correct answers are missing or wrong:</strong> set <strong>How are correct answers marked?</strong> and upload again, or fix them in Review.</li>
+    <li><strong>A destination is blocked:</strong> Validate lists each error. For example, Kahoot allows only 4 short answers.</li>
+    <li><strong>Images are missing after importing:</strong> legacy ExamSoft and Poll Everywhere imports can't carry images; add them by hand. For Brightspace, follow the image steps on the export screen.</li>
+    <li><strong>Still stuck?</strong> Email <span data-ft-support-email>the support address at the bottom of the QuestionBridge page</span>. Don't include student names, IDs, grades, or exam questions.</li>
+  </ul>
+
+  <div class="ft-dialog-actions"><button class="ft-btn" type="button" data-ft-dialog-print>Print guide</button><button class="ft-btn ft-btn-primary" type="button" data-ft-dialog-close>Close</button></div>
+</dialog>
 </body>
 </html>

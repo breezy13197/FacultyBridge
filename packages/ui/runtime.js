@@ -78,12 +78,15 @@
     document.body.appendChild(note);
     // Guides (quick start) write <span data-ft-support-email>fallback text</span>;
     // show the real address there too, so it survives printing.
-    document.querySelectorAll('[data-ft-support-email]').forEach(slot => {
+    // This script can run before the rest of the page is read, so fill in again once it is.
+    const fillSupport = () => document.querySelectorAll('[data-ft-support-email]').forEach(slot => {
       const address = document.createElement('a');
       address.href = link.href;
       address.textContent = build.support.email;
       slot.replaceChildren(address);
     });
+    fillSupport();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillSupport);
   }
   const label = document.createElement('span');
   label.className = 'ft-build-label';
