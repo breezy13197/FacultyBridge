@@ -17,7 +17,7 @@
     <div class="brand ft-brand"><div class="ft-brand-mark">G</div><div><div class="ft-brand-suite">Faculty Tools</div><div>GradeBridge</div></div></div>
     <div class="nav-actions">
       <button class="btn btn-secondary ft-btn" id="themeToggle" type="button">🌙 Dark</button>
-      <button class="btn btn-secondary ft-btn" id="helpBtn" type="button">How it works</button>
+      <button class="btn btn-secondary ft-btn" id="helpBtn" type="button">Quick start</button>
       <button class="btn btn-secondary ft-btn" id="savedBtn" type="button">Saved Courses</button>
     </div>
   </nav>
@@ -206,13 +206,44 @@
   <div class="ft-dialog-actions"><button class="btn btn-danger ft-btn ft-btn-danger" id="deleteAllBtn" type="button">Delete All Saved Data</button></div>
 </dialog>
 
-<dialog class="ft-dialog ft-dialog-wide" id="helpModal" aria-labelledby="helpTitle">
-  <div class="ft-dialog-head"><h2 class="ft-dialog-title" id="helpTitle">How GradeBridge works</h2><button class="ft-icon-btn ft-dialog-close" id="closeHelp" type="button" data-ft-dialog-close aria-label="Close">×</button></div>
-  <div class="status info"><strong>ExamSoft:</strong> Export assessment results as CSV with StudentID, First Name, Last Name, and raw points (Pts). GradeBridge does not support percentage-only exports.</div>
-  <div class="status info"><strong>Brightspace:</strong> Export course grades as CSV with OrgDefinedId, First Name, and Last Name. Existing columns ending in “Points Grade” will be offered as grade-item choices.</div>
-  <div class="status warn"><strong>Do not open these CSV files in Excel before uploading them.</strong> Excel can alter student identifiers. If that happens, GradeBridge will stop and tell you to download a fresh Brightspace export.</div>
-  <div class="status info"><strong>Saved courses:</strong> Reuse a roster for later exams when the class has not changed. GradeBridge warns when a saved roster is more than 60 days old.</div>
-  <div class="status info"><strong>Final check:</strong> GradeBridge imports raw points. Before downloading, you must confirm the Brightspace grade item has the same maximum points as the assessment.</div>
+<dialog class="ft-dialog ft-dialog-wide ft-quickstart" id="helpModal" aria-labelledby="helpTitle">
+  <div class="ft-dialog-head"><h2 class="ft-dialog-title" id="helpTitle">GradeBridge quick start</h2><button class="ft-icon-btn ft-dialog-close" id="closeHelp" type="button" data-ft-dialog-close aria-label="Close">×</button></div>
+  <p class="ft-quickstart-intro">GradeBridge turns an ExamSoft score export into a file you can import into your Brightspace gradebook. It matches each student, asks you about anything it isn't sure of, and never sends student data off this computer.</p>
+
+  <h3>Before you start</h3>
+  <ul>
+    <li><strong>ExamSoft file:</strong> the exam's <strong>Exam Taker Results</strong>, exported as CSV with raw points (Pts).</li>
+    <li><strong>Brightspace file:</strong> a grade export (CSV) with Org Defined ID, First Name, and Last Name. If you saved this course before and the class list hasn't changed, you can use the saved course instead.</li>
+    <li><strong>A Brightspace grade item</strong> for this exam, with the same maximum points as the exam.</li>
+  </ul>
+  <p>Each upload box has a <strong>Where do I get the … file?</strong> panel with the export steps. Don't open either file in Excel before uploading it. Excel can change student IDs.</p>
+
+  <h3>Steps</h3>
+  <ol>
+    <li><strong>Load &amp; preflight.</strong> Drop both files, or use <strong>Choose ExamSoft File</strong> and <strong>Choose Brightspace File</strong>. Check the student counts under <strong>Preflight check</strong>, enter the exam's maximum points if they aren't filled in, choose the Brightspace grade item, and click <strong>Continue to Student Matching</strong>.</li>
+    <li><strong>Resolve records.</strong> Exact matches are accepted for you. For each student under <strong>Students requiring attention</strong>, pick the right Brightspace student and click <strong>Confirm match</strong>, or click <strong>Exclude from import</strong>. If a student has two attempts, click <strong>Use this attempt</strong> on the one to keep. To reuse these matches for later exams, check <strong>Remember confirmed student mappings</strong> and give the course a name that includes the term. Click <strong>Prepare Final Audit</strong>.</li>
+    <li><strong>Audit &amp; download.</strong> Review the totals and anyone listed as excluded. Check <strong>I confirm the Brightspace grade item uses the same maximum points</strong>, then click <strong>Download Brightspace File</strong>.</li>
+    <li><strong>Import into Brightspace.</strong> In your course, go to <strong>Grades → Enter Grades → Import</strong>, choose the downloaded file, check the preview, and finish the import.</li>
+  </ol>
+
+  <h3>Check the result</h3>
+  <ul>
+    <li>Brightspace's import preview should list the same number of students as <strong>grades ready for import</strong> on GradeBridge's final review.</li>
+    <li>In Brightspace, open the grade item and compare a few students with ExamSoft, including anyone you matched by hand.</li>
+    <li>Students you excluded get no grade from this file. Enter their grades by hand if needed.</li>
+  </ul>
+
+  <h3>If something looks wrong</h3>
+  <ul>
+    <li><strong>GradeBridge stops because student IDs were changed by Excel:</strong> download a fresh Brightspace export and upload it without opening it first.</li>
+    <li><strong>GradeBridge says raw points are missing:</strong> export Exam Taker Results again with Pts included. A percentage-only file won't work.</li>
+    <li><strong>A student is in ExamSoft but not in Brightspace:</strong> check that they're enrolled in the course. Exclude them for now and enter their grade later.</li>
+    <li><strong>The saved course is more than 60 days old:</strong> upload a fresh Brightspace export so new or dropped students are caught.</li>
+    <li><strong>Grades in Brightspace look wrong after importing:</strong> fix the problem in GradeBridge, download a new file, and import it again. If a score went to the wrong student and that student isn't in the new file, also clear their grade in Brightspace by hand.</li>
+    <li><strong>Still stuck?</strong> Email <span data-ft-support-email>the support address at the bottom of the GradeBridge page</span>. Don't include student names, IDs, or grades.</li>
+  </ul>
+
+  <div class="ft-dialog-actions"><button class="ft-btn" type="button" data-ft-dialog-print>Print guide</button><button class="ft-btn ft-btn-primary" type="button" data-ft-dialog-close>Close</button></div>
 </dialog>
 
 

@@ -166,6 +166,31 @@ div.ft-dialog[open] { position: fixed; inset: 0; z-index: 80; height: fit-conten
 .ft-dialog-body > p:last-child { margin-bottom: 0; }
 .ft-dialog-field { margin: var(--ft-space-4) 0 0; }
 .ft-dialog-error { margin-top: var(--ft-space-2); font-weight: 700; font-size: var(--ft-font-size-sm); }
+/* Quick start: a one-page guide in a wide pop-up, opened from the tool's header.
+   Sections use h3 headings; steps are a numbered list. */
+.ft-quickstart-intro { margin: 0 0 var(--ft-space-4); color: var(--ft-text-muted); line-height: 1.55; }
+.ft-quickstart h3 { margin: var(--ft-space-5) 0 var(--ft-space-2); font-size: var(--ft-font-size-lg); color: var(--ft-brand-700); }
+.ft-quickstart ol, .ft-quickstart ul { margin: 0; padding-left: var(--ft-space-6); line-height: 1.55; }
+.ft-quickstart li + li { margin-top: var(--ft-space-1); }
+.ft-quickstart p { line-height: 1.55; }
+/* Printing a pop-up (data-ft-dialog-print): show only that pop-up, black on white. */
+@media print {
+  /* Quick start only: smaller type and tighter lines so it fits on one printed page. */
+  html.ft-print-dialog:has(.ft-quickstart.ft-print-target) { font-size: 12.5px; }
+  html.ft-print-dialog, html.ft-print-dialog body { background: #fff !important; color-scheme: light; }
+  /* Black text on white in either theme: dark-theme colors are too light on paper. */
+  html.ft-print-dialog .ft-print-target, html.ft-print-dialog .ft-print-target * { color: #000 !important; }
+  html.ft-print-dialog .ft-quickstart :is(p, ol, ul) { line-height: 1.4; }
+  html.ft-print-dialog .ft-quickstart h3 { margin-top: var(--ft-space-3); }
+  html.ft-print-dialog body *:not(:has(.ft-print-target)):not(.ft-print-target):not(.ft-print-target *) { display: none !important; }
+  html.ft-print-dialog .ft-print-target {
+    position: static; width: auto; max-height: none; overflow: visible; margin: 0; padding: 0;
+    border: 0; border-radius: 0; box-shadow: none; background: #fff; color: #000;
+  }
+  html.ft-print-dialog .ft-print-target::backdrop { background: transparent; }
+  html.ft-print-dialog .ft-print-target .ft-dialog-actions,
+  html.ft-print-dialog .ft-print-target .ft-dialog-close { display: none !important; }
+}
 .ft-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: var(--ft-space-6); }
 .ft-btn.ft-dialog-danger { background: var(--ft-danger); color: var(--ft-on-primary); border-color: var(--ft-danger); }
 @media (max-width: 520px) {

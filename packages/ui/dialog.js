@@ -140,6 +140,8 @@
       }
     });
     dialog.addEventListener('click', event => {
+      const printer = event.target.closest('[data-ft-dialog-print]');
+      if (printer && dialog.contains(printer)) { printDialog(dialog); return; }
       const closer = event.target.closest('[data-ft-dialog-close]');
       if (closer && dialog.contains(closer)) { controller.close(settings.dismissValue); return; }
       if (settings.dismissible && clickedOutside(dialog, event)) controller.close(settings.dismissValue);
@@ -150,6 +152,32 @@
     controllers.set(dialog, controller);
     return controller;
   }
+
+  /*
+   * A button marked data-ft-dialog-print prints only this pop-up (for example a
+   * quick-start guide), not the page behind it. The print styles in
+   * components.css hide everything else while html.ft-print-dialog is set.
+   */
+  function printDialog(dialog) {
+    markPrintTarget(dialog);
+    window.print();
+  }
+  function clearPrintTarget() {
+    document.documentElement.classList.remove('ft-print-dialog');
+    document.querySelectorAll('.ft-print-target').forEach(el => el.classList.remove('ft-print-target'));
+  }
+  function markPrintTarget(dialog) {
+    clearPrintTarget();
+    document.documentElement.classList.add('ft-print-dialog');
+    dialog.classList.add('ft-print-target');
+  }
+  // The browser's own Print (Ctrl/Cmd+P) while a quick start is open prints just the guide.
+  window.addEventListener('beforeprint', () => {
+    if (document.querySelector('.ft-print-target')) return;
+    const guide = document.querySelector('dialog.ft-quickstart[open]');
+    if (guide) markPrintTarget(guide);
+  });
+  window.addEventListener('afterprint', clearPrintTarget);
 
   // Plain text only: blank lines become separate paragraphs, single line breaks are kept.
   function textBlock(message) {

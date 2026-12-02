@@ -146,6 +146,26 @@
     <aside class="ft-support" aria-label="Get help (example)">Need help or found a problem? Email <a href="mailto:support@example.edu">support@example.edu</a>. Mention <strong>ExampleBridge v1.0 (Build 1.5.0)</strong> and what you were doing. Please don't send student names, IDs, grades, or exam questions.</aside>
   </section>
 
+  <section class="ft-card gallery-section">
+    <div class="ft-eyebrow">Help</div><h2>Quick start</h2>
+    <p class="ft-muted">Each tool's header has a <strong>Quick start</strong> button that opens a one-page guide in this shape. <strong>Print guide</strong> prints only the guide, black on white. The support address is filled in from <code>suite.json</code>.</p>
+    <button class="ft-btn" type="button" id="demoQuickStart">Quick start</button>
+  </section>
+
+  <dialog class="ft-dialog ft-dialog-wide ft-quickstart" id="demoQuickStartDialog" aria-labelledby="demoQuickStartTitle">
+    <div class="ft-dialog-head"><h2 class="ft-dialog-title" id="demoQuickStartTitle">ExampleBridge quick start</h2><button class="ft-icon-btn ft-dialog-close" type="button" data-ft-dialog-close aria-label="Close">×</button></div>
+    <p class="ft-quickstart-intro">One sentence saying what the tool does and that files stay on this computer.</p>
+    <h3>Before you start</h3>
+    <ul><li><strong>File name:</strong> where it comes from, and the one setting that matters.</li></ul>
+    <h3>Steps</h3>
+    <ol><li><strong>Screen step name.</strong> What to do, naming the exact <strong>button</strong>.</li><li><strong>Next step.</strong> What to check before moving on.</li></ol>
+    <h3>Check the result</h3>
+    <ul><li>What to compare in the destination system after importing.</li></ul>
+    <h3>If something looks wrong</h3>
+    <ul><li><strong>The message or symptom:</strong> what to do about it.</li><li><strong>Still stuck?</strong> Email <span data-ft-support-email>the support address at the bottom of the page</span>. Don't include student names, IDs, or grades.</li></ul>
+    <div class="ft-dialog-actions"><button class="ft-btn" type="button" data-ft-dialog-print>Print guide</button><button class="ft-btn ft-btn-primary" type="button" data-ft-dialog-close>Close</button></div>
+  </dialog>
+
   <dialog class="ft-dialog ft-dialog-wide" id="demoDialog" aria-labelledby="demoDialogTitle">
     <div class="ft-dialog-head"><div><div class="ft-eyebrow">Calendar preview</div><h2 class="ft-dialog-title" id="demoDialogTitle">A pop-up written into the page</h2></div><button class="ft-icon-btn ft-dialog-close" type="button" data-ft-dialog-close aria-label="Close">×</button></div>
     <p class="ft-muted">For richer content, write a <code>&lt;dialog class="ft-dialog"&gt;</code> into the page and wire it with <code>FTDialog.manage()</code>.</p>
@@ -161,7 +181,7 @@ const show=text=>{document.getElementById('demoResult').textContent=text};
 document.getElementById('demoConfirm').onclick=async()=>{const ok=await FTDialog.confirm('Delete Question 3? This cannot be undone.',{title:'Delete question?',confirmLabel:'Delete question',danger:true});show(ok?'Deleted (demo).':'Kept the question.')};
 document.getElementById('demoAlert').onclick=async()=>{await FTDialog.alert('Choose a Brightspace student first.',{title:'Student needed'});show('Notice acknowledged.')};
 document.getElementById('demoPrompt').onclick=async()=>{const v=await FTDialog.prompt('Every question will be given this point value.',{title:'Set point value',label:'Points per question',defaultValue:'1',inputMode:'decimal',validate:x=>x.trim()===''||Number.isNaN(Number(x))||Number(x)<0?'Enter a point value of 0 or greater.':''});show(v===null?'Canceled.':`Point value set to ${v} (demo).`)};
-const managed=FTDialog.manage(document.getElementById('demoDialog'));document.getElementById('demoManaged').onclick=()=>managed.open();
+const managed=FTDialog.manage(document.getElementById('demoDialog'));const quick=FTDialog.manage(document.getElementById('demoQuickStartDialog'));document.getElementById('demoQuickStart').onclick=()=>quick.open();document.getElementById('demoManaged').onclick=()=>managed.open();
 let demoDirty=false;FTUnsavedWork.watch(()=>demoDirty);document.getElementById('demoUnsaved').onchange=e=>{demoDirty=e.target.checked};
 </script>
 </body>
