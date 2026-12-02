@@ -26,7 +26,7 @@
       <button class="ft-step" data-step="review">2 Review</button>
       <button class="ft-step" data-step="report">3 Report</button>
     </nav>
-    <button class="ft-icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
+    <button class="ft-btn ft-quickstart-btn" type="button" id="quickStartBtn" aria-haspopup="dialog" aria-label="Quick start" data-ft-dialog-open="quickStart"><span class="ft-quickstart-btn-icon" aria-hidden="true">?</span><span class="ft-quickstart-btn-label">Quick start</span></button><button class="ft-icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
   </header>
 
   <main id="uploadView">
@@ -188,5 +188,43 @@
 <script src="../../packages/ui/reveal-detail.js"></script>
 <script src="exambridge.js"></script>
 <script src="question-detail-scroll.js"></script>
+
+<dialog class="ft-dialog ft-dialog-wide ft-quickstart" id="quickStart" aria-labelledby="quickStartTitle">
+  <div class="ft-dialog-head"><h2 class="ft-dialog-title" id="quickStartTitle">ExamBridge quick start</h2><button class="ft-icon-btn ft-dialog-close" type="button" data-ft-dialog-close aria-label="Close">×</button></div>
+  <p class="ft-quickstart-intro">ExamBridge checks an ExamSoft exam draft against the approved exam-writing limits, question weights, and required tags before students see it. The exam is read on this computer and is never uploaded.</p>
+
+  <h3>Before you start</h3>
+  <ul>
+    <li><strong>ExamSoft exam export:</strong> in ExamSoft, <strong>Print/Export</strong> the exam with <strong>Export Type</strong> set to <strong>Faculty Review</strong> and <strong>Format</strong> set to <strong>DOC</strong>. Faculty Review adds the question tags ExamBridge checks.</li>
+    <li>Use the exam itself, not a score or results report.</li>
+  </ul>
+  <p>The upload screen's <strong>Where do I get this file?</strong> panel has the same steps. ExamBridge remembers your exceptions and report notes for each exam in this browser on this computer.</p>
+
+  <h3>Steps</h3>
+  <ol>
+    <li><strong>Upload.</strong> Drop the export, or use <strong>Choose exam export</strong>.</li>
+    <li><strong>Review.</strong> Start at <strong>Overview</strong>, then work through <strong>Exam composition</strong>, <strong>ExamSoft tagging</strong>, and <strong>Item quality</strong>. Item quality findings are advice and never change whether the exam meets the guidelines. In <strong>Questions</strong>, select a row to see its stem, choices, tags, and findings, or use <strong>Faculty</strong> to see one person's questions.</li>
+    <li><strong>Exceptions.</strong> If the exam is over the multiple-response or K-type limit with approval, record it under <strong>Exceptions</strong> by checking <strong>An exemption has been approved by the department chair or ADAA.</strong> ExamBridge records an exception; the approval itself must come from the department chair or ADAA.</li>
+    <li><strong>Report.</strong> Click <strong>Print / Save PDF report</strong>, choose the faculty and findings to include, then click <strong>Generate printable report</strong>.</li>
+  </ol>
+
+  <h3>Check the result</h3>
+  <ul>
+    <li>The loaded exam shows the number of questions and points. Compare them with the exam in ExamSoft.</li>
+    <li>Under <strong>Exam composition</strong>, <strong>Parser validation</strong> should say the header counts agree.</li>
+    <li>Open one or two questions in <strong>Questions</strong> and compare them with ExamSoft.</li>
+  </ul>
+
+  <h3>If something looks wrong</h3>
+  <ul>
+    <li><strong>ExamBridge found no questions, or the wrong number:</strong> export the exam again as <strong>Faculty Review</strong> in <strong>DOC</strong> format.</li>
+    <li><strong>Every question is missing tags:</strong> the export probably wasn't <strong>Faculty Review</strong>. Export it again with that setting.</li>
+    <li><strong>Questions have no marked correct answer:</strong> mark the answer key in ExamSoft, export again, and reload the file.</li>
+    <li><strong>Notes or exceptions are missing:</strong> they're kept only in the browser and computer where you entered them. Use <strong>Print / Save PDF report</strong> when you need a record to keep or share.</li>
+    <li><strong>Still stuck?</strong> Email <span data-ft-support-email>the support address at the bottom of the ExamBridge page</span>. Don't include student names, IDs, grades, or exam questions.</li>
+  </ul>
+
+  <div class="ft-dialog-actions"><button class="ft-btn" type="button" data-ft-dialog-print>Print guide</button><button class="ft-btn ft-btn-primary" type="button" data-ft-dialog-close>Close</button></div>
+</dialog>
 </body>
 </html>

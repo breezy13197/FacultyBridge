@@ -16,7 +16,7 @@
 <header class="ft-topbar">
  <div class="ft-brand"><div class="ft-brand-mark">C</div><div><div class="ft-brand-suite">Faculty Tools</div><div>CalendarBridge</div></div></div>
  <nav class="ft-steps" aria-label="CalendarBridge workflow"><button class="ft-step is-active" data-step="upload">1 Upload</button><button class="ft-step" data-step="review">2 Review</button><button class="ft-step" data-step="faculty">3 Faculty Calendars</button><button class="ft-step" data-step="export">4 Export</button></nav>
- <button class="ft-icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
+ <button class="ft-btn ft-quickstart-btn" type="button" id="quickStartBtn" aria-haspopup="dialog" aria-label="Quick start" data-ft-dialog-open="quickStart"><span class="ft-quickstart-btn-icon" aria-hidden="true">?</span><span class="ft-quickstart-btn-label">Quick start</span></button><button class="ft-icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
 </header>
 <main class="cb-main">
 <section class="cb-screen is-active" id="screen-upload">
@@ -67,5 +67,42 @@
 <script src="../../packages/schedule-reader/schedule-reader.js"></script>
 <script src="calendarbridge.js"></script>
 <script src="faculty-picker.js"></script>
+
+<dialog class="ft-dialog ft-dialog-wide ft-quickstart" id="quickStart" aria-labelledby="quickStartTitle">
+  <div class="ft-dialog-head"><h2 class="ft-dialog-title" id="quickStartTitle">CalendarBridge quick start</h2><button class="ft-icon-btn ft-dialog-close" type="button" data-ft-dialog-close aria-label="Close">×</button></div>
+  <p class="ft-quickstart-intro">CalendarBridge turns the schedule in a Word syllabus into calendar files (.ics) for each faculty member, plus a shared course calendar, for Outlook, Google Calendar, or Apple Calendar. The syllabus is processed on this computer.</p>
+
+  <h3>Before you start</h3>
+  <ul>
+    <li><strong>Your syllabus</strong> as a Word file (.docx) with the schedule in a table, or a Course JSON file from SyllabusBridge.</li>
+    <li>Updating calendars you already sent? You'll need the CalendarBridge project you saved last time.</li>
+  </ul>
+  <p>The upload screen's <strong>Where do I get this file?</strong> panel explains how to get a .docx file.</p>
+
+  <h3>Steps</h3>
+  <ol>
+    <li><strong>Upload.</strong> Use <strong>Choose .docx syllabus</strong>, <strong>Open FacultyBridge Course JSON</strong>, or <strong>Open CalendarBridge project</strong>.</li>
+    <li><strong>Review.</strong> Confirm the course details and the normal weekly meeting times, then click <strong>Apply &amp; confirm schedule</strong>. Fix every event under <strong>Needs review</strong>, such as assigning faculty or correcting a date. Click <strong>Continue to faculty calendars</strong>.</li>
+    <li><strong>Faculty calendars.</strong> Preview each faculty member's calendar and the shared course calendar. Click <strong>Continue to export</strong>.</li>
+    <li><strong>Export.</strong> Download each faculty member's .ics file (or <strong>Download all as ZIP</strong>) and <strong>Download shared-course .ics</strong>. Then click <strong>Save CalendarBridge project (.json)</strong>. You'll need it if the syllabus changes.</li>
+    <li><strong>Import.</strong> Open the .ics file in Outlook or Apple Calendar, or use Google Calendar's <strong>Import &amp; export</strong> settings.</li>
+  </ol>
+
+  <h3>Check the result</h3>
+  <ul>
+    <li>After importing, compare a few events with the syllabus, including an exam and any special event at a different time.</li>
+    <li>Check that times show at the right hour in the calendar app.</li>
+  </ul>
+
+  <h3>If something looks wrong</h3>
+  <ul>
+    <li><strong>Continue to export is unavailable:</strong> some events still need review. Go back to Review and fix each one under <strong>Needs review</strong>.</li>
+    <li><strong>The syllabus changed after you sent calendars:</strong> open the saved project, choose <strong>Compare revised syllabus</strong>, download again, and import into the same calendars. Delete removed events by hand using the removed-events report, then save the project again. Starting over from the Word file can create duplicates.</li>
+    <li><strong>Windows warns when you open the ZIP:</strong> use the direct downloads instead.</li>
+    <li><strong>Still stuck?</strong> Email <span data-ft-support-email>the support address at the bottom of the CalendarBridge page</span>. Don't include student names, IDs, grades, or exam questions.</li>
+  </ul>
+
+  <div class="ft-dialog-actions"><button class="ft-btn" type="button" data-ft-dialog-print>Print guide</button><button class="ft-btn ft-btn-primary" type="button" data-ft-dialog-close>Close</button></div>
+</dialog>
 </body>
 </html>

@@ -20,3 +20,6 @@
 .qb-notice-actions{margin-top:var(--ft-space-2)}
 /* Upload column: the drop zone fills the column; the "Where do I get this file?" help sits below it. */
 .qb-upload-col{display:flex;flex-direction:column}.qb-upload-col>.qb-upload-zone{flex:1}
+
+/* Room for the Quick start button: show just the arrow on Save project and "?" for Quick start below 1440px so the step tabs have room. */
+@media(max-width:1440px){.qb-action-label{display:none}.ft-quickstart-btn{min-width:42px;padding-inline:var(--ft-space-3)}.ft-quickstart-btn .ft-quickstart-btn-icon{display:inline}.ft-quickstart-btn .ft-quickstart-btn-label{display:none}}

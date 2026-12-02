@@ -166,6 +166,14 @@ div.ft-dialog[open] { position: fixed; inset: 0; z-index: 80; height: fit-conten
 .ft-dialog-body > p:last-child { margin-bottom: 0; }
 .ft-dialog-field { margin: var(--ft-space-4) 0 0; }
 .ft-dialog-error { margin-top: var(--ft-space-2); font-weight: 700; font-size: var(--ft-font-size-sm); }
+/* Quick start header button: full label, shrinking to a "?" on phones so the
+   sticky header doesn't grow a row. aria-label keeps the name "Quick start". */
+.ft-quickstart-btn-icon { display: none; font-weight: 800; }
+@media (max-width: 520px) {
+  .ft-quickstart-btn { min-width: 42px; padding-inline: var(--ft-space-3); }
+  .ft-quickstart-btn .ft-quickstart-btn-icon { display: inline; }
+  .ft-quickstart-btn .ft-quickstart-btn-label { display: none; }
+}
 /* Quick start: a one-page guide in a wide pop-up, opened from the tool's header.
    Sections use h3 headings; steps are a numbered list. */
 .ft-quickstart-intro { margin: 0 0 var(--ft-space-4); color: var(--ft-text-muted); line-height: 1.55; }

@@ -23,7 +23,7 @@
       <button class="ft-step" data-view="review" disabled>2 Review</button>
       <button class="ft-step" data-view="history" disabled>3 Compare</button>
     </nav>
-    <button class="ft-icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
+    <button class="ft-btn ft-quickstart-btn" type="button" id="quickStartBtn" aria-haspopup="dialog" aria-label="Quick start" data-ft-dialog-open="quickStart"><span class="ft-quickstart-btn-icon" aria-hidden="true">?</span><span class="ft-quickstart-btn-label">Quick start</span></button><button class="ft-icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
   </header>
 
   <main id="uploadView" class="ft-card ft-p-8 ft-mt-6">
@@ -82,4 +82,41 @@
 <script src="../../packages/ui/reveal-detail.js"></script>
 <script src="itembridge.js"></script>
 <script src="item-detail-scroll.js"></script>
+
+<dialog class="ft-dialog ft-dialog-wide ft-quickstart" id="quickStart" aria-labelledby="quickStartTitle">
+  <div class="ft-dialog-head"><h2 class="ft-dialog-title" id="quickStartTitle">ItemBridge quick start</h2><button class="ft-icon-btn ft-dialog-close" type="button" data-ft-dialog-close aria-label="Close">×</button></div>
+  <p class="ft-quickstart-intro">ItemBridge reads ExamSoft item analysis exports after an exam and points out the questions worth reviewing before you use them again. Files are read on this computer and never sent anywhere.</p>
+
+  <h3>Before you start</h3>
+  <ul>
+    <li><strong>ExamSoft item analysis:</strong> the <strong>Item/Question Analysis</strong> report, with <strong>Question Text</strong>, <strong>Answer Choice Text</strong>, and <strong>Categories</strong> included, exported with <strong>Export to CSV</strong>.</li>
+    <li>To compare questions you reused, export each exam the same way.</li>
+  </ul>
+  <p>The upload screen's <strong>Where do I get this file?</strong> panel has the same steps.</p>
+
+  <h3>Steps</h3>
+  <ol>
+    <li><strong>Upload.</strong> Drop one or more CSV files, or use <strong>Choose CSV files</strong>. Add more later with <strong>+ Add exam</strong>. For each exam, enter the <strong>Administration period</strong> (for example, Spring 2025) so comparisons are in the right order.</li>
+    <li><strong>Review.</strong> Start with the priority items: <strong>Consider removal</strong>, <strong>Revision suggested</strong>, and <strong>Needs review</strong>. Expand an item to see its signals and suggested action. <strong>Recommendation guide</strong> explains each label, and the tag filters focus on a faculty member, CLO, PSLO, or Bloom's level.</li>
+    <li><strong>Compare.</strong> With two or more exams loaded, see how reused questions performed each time. ItemBridge matches questions by <strong>ItemID</strong>, or by identical question text.</li>
+    <li><strong>Export.</strong> <strong>Export these … items</strong> downloads a CSV of the items currently shown.</li>
+  </ol>
+
+  <h3>Check the result</h3>
+  <ul>
+    <li>Under <strong>Loaded exams</strong>, compare the number of items and students with ExamSoft.</li>
+    <li>With a small class, results are marked <strong>Preliminary evidence</strong>. Confirm them with a content review before removing a question.</li>
+    <li>Check any item marked <strong>Not analyzed</strong> by hand.</li>
+  </ul>
+
+  <h3>If something looks wrong</h3>
+  <ul>
+    <li><strong>ItemBridge can't read the file, or many items are Not analyzed:</strong> export again with <strong>Export to CSV</strong> (not Excel), and include Question Text and Answer Choice Text.</li>
+    <li><strong>Compare finds no reused questions:</strong> the question text changed between exams (or the question is very short) and there's no shared ItemID. Compare those questions by hand.</li>
+    <li><strong>A recommendation seems wrong:</strong> recommendations are prompts for review, not judgments that a question is defective. Use your content knowledge.</li>
+    <li><strong>Still stuck?</strong> Email <span data-ft-support-email>the support address at the bottom of the ItemBridge page</span>. Don't include student names, IDs, grades, or exam questions.</li>
+  </ul>
+
+  <div class="ft-dialog-actions"><button class="ft-btn" type="button" data-ft-dialog-print>Print guide</button><button class="ft-btn ft-btn-primary" type="button" data-ft-dialog-close>Close</button></div>
+</dialog>
 </body></html>
