@@ -349,7 +349,8 @@ try {
       for (const step of ['review','validate','export']) assert.equal(await page.locator(`[data-screen="${step}"]`).isDisabled(),true);
       await page.locator('[data-screen="upload"]').focus();
       await page.keyboard.press('Tab');
-      assert.equal(await page.locator('#themeBtn').evaluate(el=>el===document.activeElement),true);
+      // Disabled steps are skipped: Tab goes straight to the first header button (Quick start).
+      assert.equal(await page.locator('#quickStartBtn').evaluate(el=>el===document.activeElement),true);
       await page.locator('[data-screen="upload"]').focus();
     }
     if(tool.id==='exambridge') {
