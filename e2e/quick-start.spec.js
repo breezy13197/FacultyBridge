@@ -13,11 +13,18 @@ const tools = [
   { id: 'calendarbridge', name: 'CalendarBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Compare revised syllabus/ },
 ];
 
+// While printing, nothing outside the guide may be visible.
+const visibleOutside = (page, dialog) => page.evaluate(sel => {
+  const guide = document.querySelector(sel);
+  return [...document.body.querySelectorAll('*')].filter(el => !guide.contains(el) && !el.contains(guide)
+    && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden').map(el => el.tagName + (el.id ? '#' + el.id : '')).slice(0, 5);
+}, dialog);
+
 for (const tool of tools) {
   test(`${tool.name}: Quick start opens from the header with the standard sections`, async ({ page, openTool }) => {
     await openTool(tool.id);
     const button = page.locator(tool.button);
-    await expect(button).toHaveText('Quick start');
+    await expect(button).toHaveAccessibleName('Quick start');
     await button.click();
     const guide = page.locator(tool.dialog);
     await expect(guide).toBeVisible();
@@ -46,6 +53,7 @@ for (const tool of tools) {
     await expect(guide.locator('h3').first()).toBeVisible();
     await expect(guide.getByRole('button', { name: 'Print guide' })).toBeHidden();
     await expect(page.locator('.ft-topbar').first()).toBeHidden();
+    expect(await visibleOutside(page, tool.dialog)).toEqual([]);
 
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({ media: 'screen' });
@@ -60,6 +68,7 @@ for (const tool of tools) {
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('.ft-topbar').first()).toBeHidden();
     await expect(page.locator(tool.dialog)).toBeVisible();
+    expect(await visibleOutside(page, tool.dialog)).toEqual([]);
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await page.emulateMedia({ media: 'screen' });
     await expect(page.locator('.ft-topbar').first()).toBeVisible();

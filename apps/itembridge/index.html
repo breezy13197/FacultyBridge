@@ -23,7 +23,7 @@
       <button class="ft-step" data-view="review" disabled>2 Review</button>
       <button class="ft-step" data-view="history" disabled>3 Compare</button>
     </nav>
-    <button class="ft-btn" type="button" id="quickStartBtn" data-ft-dialog-open="quickStart">Quick start</button><button class="ft-icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
+    <button class="ft-btn ft-quickstart-btn" type="button" id="quickStartBtn" aria-haspopup="dialog" aria-label="Quick start" data-ft-dialog-open="quickStart"><span class="ft-quickstart-btn-icon" aria-hidden="true">?</span><span class="ft-quickstart-btn-label">Quick start</span></button><button class="ft-icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
   </header>
 
   <main id="uploadView" class="ft-card ft-p-8 ft-mt-6">
@@ -98,7 +98,7 @@
   <ol>
     <li><strong>Upload.</strong> Drop one or more CSV files, or use <strong>Choose CSV files</strong>. Add more later with <strong>+ Add exam</strong>. For each exam, enter the <strong>Administration period</strong> (for example, Spring 2025) so comparisons are in the right order.</li>
     <li><strong>Review.</strong> Start with the priority items: <strong>Consider removal</strong>, <strong>Revision suggested</strong>, and <strong>Needs review</strong>. Expand an item to see its signals and suggested action. <strong>Recommendation guide</strong> explains each label, and the tag filters focus on a faculty member, CLO, PSLO, or Bloom's level.</li>
-    <li><strong>Compare.</strong> With two or more exams loaded, see how reused questions performed each time. ItemBridge matches questions by ExamSoft question ID, or by identical question text.</li>
+    <li><strong>Compare.</strong> With two or more exams loaded, see how reused questions performed each time. ItemBridge matches questions by <strong>ItemID</strong>, or by identical question text.</li>
     <li><strong>Export.</strong> <strong>Export these … items</strong> downloads a CSV of the items currently shown.</li>
   </ol>
 
@@ -112,7 +112,7 @@
   <h3>If something looks wrong</h3>
   <ul>
     <li><strong>ItemBridge can't read the file, or many items are Not analyzed:</strong> export again with <strong>Export to CSV</strong> (not Excel), and include Question Text and Answer Choice Text.</li>
-    <li><strong>Compare finds no reused questions:</strong> the question text changed between exams and there's no shared question ID. Compare those questions by hand.</li>
+    <li><strong>Compare finds no reused questions:</strong> the question text changed between exams (or the question is very short) and there's no shared ItemID. Compare those questions by hand.</li>
     <li><strong>A recommendation seems wrong:</strong> recommendations are prompts for review, not judgments that a question is defective. Use your content knowledge.</li>
     <li><strong>Still stuck?</strong> Email <span data-ft-support-email>the support address at the bottom of the ItemBridge page</span>. Don't include student names, IDs, grades, or exam questions.</li>
   </ul>

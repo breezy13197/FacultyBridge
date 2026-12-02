@@ -79,3 +79,5 @@
 .sb-export-counts{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.sb-export-counts li{display:flex;gap:8px;align-items:flex-start}.sb-export-unplaced{margin-top:14px}.sb-export-unplaced h3{font-size:15px;margin:0 0 8px}.sb-export-unplaced td:last-child{min-width:200px}.sb-export-done{margin:10px 0 0;font-weight:700}.sb-export-done:empty{display:none}
 /* Upload column: the drop zone fills the column; the "Where do I get this file?" help sits below it. */
 .sb-upload-col{display:flex;flex-direction:column}.sb-upload-col>.drop{flex:1}
+/* Phone header: a tighter gap keeps the Quick start button on the same row (the header stays two rows tall). */
+@media(max-width:520px){.sb-top{gap:8px}}

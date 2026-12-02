@@ -16,7 +16,7 @@
 <header class="ft-topbar">
  <div class="ft-brand"><div class="ft-brand-mark">C</div><div><div class="ft-brand-suite">Faculty Tools</div><div>CalendarBridge</div></div></div>
  <nav class="ft-steps" aria-label="CalendarBridge workflow"><button class="ft-step is-active" data-step="upload">1 Upload</button><button class="ft-step" data-step="review">2 Review</button><button class="ft-step" data-step="faculty">3 Faculty Calendars</button><button class="ft-step" data-step="export">4 Export</button></nav>
- <button class="ft-btn" type="button" id="quickStartBtn" data-ft-dialog-open="quickStart">Quick start</button><button class="ft-icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
+ <button class="ft-btn ft-quickstart-btn" type="button" id="quickStartBtn" aria-haspopup="dialog" aria-label="Quick start" data-ft-dialog-open="quickStart"><span class="ft-quickstart-btn-icon" aria-hidden="true">?</span><span class="ft-quickstart-btn-label">Quick start</span></button><button class="ft-icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
 </header>
 <main class="cb-main">
 <section class="cb-screen is-active" id="screen-upload">
@@ -77,6 +77,7 @@
     <li><strong>Your syllabus</strong> as a Word file (.docx) with the schedule in a table, or a Course JSON file from SyllabusBridge.</li>
     <li>Updating calendars you already sent? You'll need the CalendarBridge project you saved last time.</li>
   </ul>
+  <p>The upload screen's <strong>Where do I get this file?</strong> panel explains how to get a .docx file.</p>
 
   <h3>Steps</h3>
   <ol>
@@ -95,8 +96,8 @@
 
   <h3>If something looks wrong</h3>
   <ul>
-    <li><strong>Continue is unavailable:</strong> some events still need review. Go back to Review and fix each one under <strong>Needs review</strong>.</li>
-    <li><strong>The syllabus changed after you sent calendars:</strong> open the saved project, choose <strong>Compare revised syllabus</strong>, download again, and import into the same calendars. Delete removed events by hand using the removed-events report. Starting over from the Word file can create duplicates.</li>
+    <li><strong>Continue to export is unavailable:</strong> some events still need review. Go back to Review and fix each one under <strong>Needs review</strong>.</li>
+    <li><strong>The syllabus changed after you sent calendars:</strong> open the saved project, choose <strong>Compare revised syllabus</strong>, download again, and import into the same calendars. Delete removed events by hand using the removed-events report, then save the project again. Starting over from the Word file can create duplicates.</li>
     <li><strong>Windows warns when you open the ZIP:</strong> use the direct downloads instead.</li>
     <li><strong>Still stuck?</strong> Email <span data-ft-support-email>the support address at the bottom of the CalendarBridge page</span>. Don't include student names, IDs, grades, or exam questions.</li>
   </ul>

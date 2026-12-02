@@ -20,7 +20,7 @@
   <nav class="ft-steps" aria-label="QuestionBridge workflow">
     <button class="ft-step is-active" data-screen="home">Home</button><button class="ft-step" data-screen="upload">1 Upload</button><button class="ft-step" data-screen="review" disabled>2 Review</button><button class="ft-step" data-screen="validate" disabled>3 Validate</button><button class="ft-step" data-screen="export" disabled>4 Export</button>
   </nav>
-  <div class="qb-actions"><button class="ft-btn" type="button" id="quickStartBtn" data-ft-dialog-open="quickStart">Quick start</button><button class="ft-icon-btn" id="themeBtn" title="Toggle dark mode">◐</button><button class="ft-btn" id="openProjectBtn">Open</button><button class="ft-btn" id="saveProject"><span class="qb-action-label">Save project</span> ↓</button><input type="file" id="projectInput" accept=".questionbridge,application/json" hidden></div>
+  <div class="qb-actions"><button class="ft-btn ft-quickstart-btn" type="button" id="quickStartBtn" aria-haspopup="dialog" aria-label="Quick start" data-ft-dialog-open="quickStart"><span class="ft-quickstart-btn-icon" aria-hidden="true">?</span><span class="ft-quickstart-btn-label">Quick start</span></button><button class="ft-icon-btn" id="themeBtn" title="Toggle dark mode">◐</button><button class="ft-btn" id="openProjectBtn">Open</button><button class="ft-btn" id="saveProject" aria-label="Save project" title="Save project"><span class="qb-action-label">Save project</span> ↓</button><input type="file" id="projectInput" accept=".questionbridge,application/json" hidden></div>
 </header>
 <div id="autosaveBanner" class="ft-notice ft-notice-warning" style="max-width:1440px;margin:12px auto 0;display:none"><b>Autosave is unavailable.</b> This browser is not keeping a copy of your work. Use “Save project” to keep it.</div><div id="restoredBanner" class="ft-notice ft-notice-info" style="max-width:1440px;margin:12px auto 0;display:none"><span id="restoredText"></span> <button class="ft-btn" id="dismissRestore" style="margin-left:10px;padding:5px 9px">Dismiss</button> <button class="ft-btn" id="freshAfterRestore" style="margin-left:6px;padding:5px 9px">Start fresh</button></div>
 <main>
@@ -99,9 +99,9 @@ D. Threonine"></textarea></div><button class="ft-btn ft-btn-primary" id="parsePa
   <h3>If something looks wrong</h3>
   <ul>
     <li><strong>Fewer questions than expected:</strong> start each question with a number (1.) and each answer with a letter (A.), or use the Word template.</li>
-    <li><strong>Correct answers are missing or wrong:</strong> set <strong>How are correct answers marked?</strong> and upload again, or fix them in Review.</li>
-    <li><strong>A destination is blocked:</strong> Validate lists each error. For example, Kahoot allows only 4 short answers.</li>
-    <li><strong>Images are missing after importing:</strong> legacy ExamSoft and Poll Everywhere imports can't carry images; add them by hand. For Brightspace, follow the image steps on the export screen.</li>
+    <li><strong>Correct answers are missing or wrong:</strong> fix them in Review, or set <strong>How are correct answers marked?</strong>, upload again, and choose <strong>Replace everything</strong>. Replacing discards changes made in Review, and <strong>Add to current set</strong> would duplicate every question.</li>
+    <li><strong>A destination is blocked:</strong> Validate lists each error. For example, Kahoot allows up to 4 answers of 60 characters or fewer.</li>
+    <li><strong>Images are missing after importing:</strong> legacy ExamSoft, Kahoot, and Poll Everywhere imports can't carry images; add them by hand. For Brightspace, follow the image steps on the export screen.</li>
     <li><strong>Still stuck?</strong> Email <span data-ft-support-email>the support address at the bottom of the QuestionBridge page</span>. Don't include student names, IDs, grades, or exam questions.</li>
   </ul>
 
