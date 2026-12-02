@@ -8,7 +8,7 @@ const tools = [
   { id: 'exambridge', name: 'ExamBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Faculty Review/ },
   { id: 'itembridge', name: 'ItemBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Item\/Question Analysis/ },
   { id: 'questionbridge', name: 'QuestionBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Parse pasted questions/ },
-  { id: 'groupbridge', name: 'GroupBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Key Field set to Both/ },
+  { id: 'groupbridge', name: 'GroupBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Course Tools → Groups, click Import/ },
   { id: 'syllabusbridge', name: 'SyllabusBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Export edited Word syllabus/ },
   { id: 'calendarbridge', name: 'CalendarBridge', button: '#quickStartBtn', dialog: '#quickStart', mentions: /Compare revised syllabus/ },
 ];
