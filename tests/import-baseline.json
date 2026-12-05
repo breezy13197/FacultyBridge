@@ -1,10 +1,10 @@
 {
   "calendarbridge": "d4f7bfbf4893b9315cfb8d2b99f09b668c3b90233c7f1c5d1b0ab39163171342",
-  "exambridge": "f014bcf0ddf7271a8a585ec7a7adb9da4a1a64d04a65784e3d8f805a6504cebf",
+  "exambridge": "500782c407f1fb49f6de009b0597206d366fcbcaecb1428af756a66d036e01a4",
   "gradebridge": "892d7ab9bad984fa51df5afc62a7f451cd616358be524d3cfb39bd2fe300d1d2",
   "groupbridge": "d723a46d563243d71edd3497eda3328b73c1689b99346e18eadcc9b2622c5fb8",
   "itembridge": "66108487c722d6b706ed841af0ca7839b6129b5c70eba180f871fd9c035e584e",
-  "questionbridge": "b3a06eb0e02ed001165305ae7366f6deb294eec44d7cf0e692a94d4fa8fd5a0a",
+  "questionbridge": "87f76b2af5200e70e1e32e1fa758245b75488b486193e539d63aab8ed76a80bd",
   "syllabusbridge": "bd94db6ed84f56d44c252c498c05d2a34052c1982fab9bce94e5e55552963ecb",
   "packages/schedule-reader/schedule-reader.js": "f188790622a684b4d88d9065c7534ccd5331a1485ac64cd46c472ea5a839f3d3"
 }

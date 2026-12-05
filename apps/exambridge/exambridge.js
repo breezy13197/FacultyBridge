@@ -191,10 +191,40 @@
       const map={0x80:'€',0x82:'‚',0x83:'ƒ',0x84:'„',0x85:'…',0x86:'†',0x87:'‡',0x88:'ˆ',0x89:'‰',0x8a:'Š',0x8b:'‹',0x8c:'Œ',0x8e:'Ž',0x91:'‘',0x92:'’',0x93:'“',0x94:'”',0x95:'•',0x96:'–',0x97:'—',0x98:'˜',0x99:'™',0x9a:'š',0x9b:'›',0x9c:'œ',0x9e:'ž',0x9f:'Ÿ'};
       return map[b] || String.fromCharCode(b);
     };
+    // Word writes letters outside Western European (Greek, Cyrillic, ...) as escaped
+    // bytes in a font whose font-table entry names its charset, e.g.
+    // {\f1312\fcharset161 Arial Greek;} then {\f1312 \'e2} for "β". Read the font table
+    // first, then decode each byte with the code page of the current font's charset.
+    // Fonts with no listed charset keep Windows-1252.
+    const charsetCodePages={161:'windows-1253',162:'windows-1254',163:'windows-1258',177:'windows-1255',178:'windows-1256',186:'windows-1257',204:'windows-1251',222:'windows-874',238:'windows-1250'};
+    const fontCharsets={}, decoders={};
+    const fontTable=rtf.indexOf('{\\fonttbl');
+    const deff=+((/\\deff(\d+)/.exec(fontTable>=0?rtf.slice(0,fontTable):rtf.slice(0,400))||[])[1]||0);
+    if(fontTable>=0){
+      let depth=0, entryFont=null;
+      for(let j=fontTable;j<rtf.length;){
+        const c=rtf[j];
+        if(c==='{'){ depth++; j++; continue; }
+        if(c==='}'){ depth--; j++; if(depth===0) break; continue; }
+        if(c!=='\\'){ j++; continue; }
+        const m=/^\\([a-zA-Z]+)(-?\d+)?/.exec(rtf.slice(j,j+40));
+        if(!m){ j+=2; continue; }
+        if(m[1]==='f' && m[2]!==undefined) entryFont=+m[2];
+        else if(m[1]==='fcharset' && m[2]!==undefined && entryFont!==null) fontCharsets[entryFont]=+m[2];
+        j+=m[0].length;
+      }
+    }
+    let font=deff;
+    const decodeByte = b => {
+      const label=charsetCodePages[fontCharsets[font]];
+      if(!label) return cp1252(b);
+      if(!(label in decoders)){ try { decoders[label]=new TextDecoder(label); } catch { decoders[label]=null; } }
+      return decoders[label] ? decoders[label].decode(new Uint8Array([b])) : cp1252(b);
+    };
     while(i<rtf.length){
       const ch=rtf[i];
-      if(ch==='{'){ stack.push({skip,ignorable,ucSkip}); i++; continue; }
-      if(ch==='}'){ const s=stack.pop(); if(s){skip=s.skip;ignorable=s.ignorable;ucSkip=s.ucSkip;} i++; continue; }
+      if(ch==='{'){ stack.push({skip,ignorable,ucSkip,font}); i++; continue; }
+      if(ch==='}'){ const s=stack.pop(); if(s){skip=s.skip;ignorable=s.ignorable;ucSkip=s.ucSkip;font=s.font;} i++; continue; }
       if(ch!=='\\'){
         if(pendingSkip>0){ pendingSkip--; i++; continue; }
         if(!skip && ch!=='\r' && ch!=='\n') out+=ch;
@@ -208,7 +238,7 @@
         // After \uN, the fallback character may be written as an escaped byte
         // (Word re-saves ✓ as \u10003\'3f). It counts toward the \uc skip.
         if(pendingSkip>0){ pendingSkip--; i+=3; continue; }
-        const hex=rtf.slice(i+1,i+3); if(/^[0-9a-fA-F]{2}$/.test(hex) && !skip) out+=cp1252(parseInt(hex,16)); i+=3; continue;
+        const hex=rtf.slice(i+1,i+3); if(/^[0-9a-fA-F]{2}$/.test(hex) && !skip) out+=decodeByte(parseInt(hex,16)); i+=3; continue;
       }
       if(sym==='*'){ ignorable=true; i++; continue; }
       if(sym==='~'){ if(!skip) out+=' '; i++; continue; }
@@ -231,6 +261,8 @@
         pendingSkip=ucSkip; continue;
       }
       if(skip) continue;
+      if(word==='f' && num!==null){ font=num; continue; }
+      if(word==='plain'){ font=deff; continue; }
       if(word==='par'||word==='line') out+='\n';
       else if(word==='tab'||word==='cell') out+='\t';
       else if(word==='row') out+='\n';
