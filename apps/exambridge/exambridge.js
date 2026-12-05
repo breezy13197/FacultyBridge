@@ -205,6 +205,9 @@
       const sym=rtf[i];
       if(sym==='\\'||sym==='{'||sym==='}'){ if(!skip) out+=sym; i++; continue; }
       if(sym==="'"){
+        // After \uN, the fallback character may be written as an escaped byte
+        // (Word re-saves ✓ as \u10003\'3f). It counts toward the \uc skip.
+        if(pendingSkip>0){ pendingSkip--; i+=3; continue; }
         const hex=rtf.slice(i+1,i+3); if(/^[0-9a-fA-F]{2}$/.test(hex) && !skip) out+=cp1252(parseInt(hex,16)); i+=3; continue;
       }
       if(sym==='*'){ ignorable=true; i++; continue; }
