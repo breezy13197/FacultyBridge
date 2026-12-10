@@ -4,6 +4,7 @@ import { test, expect, syntheticDocx, DOCX_MIME } from './fixtures.js';
 
 const topic = `Microbiology${'TEST'.repeat(30)}`;
 const email = 'ada.faculty.with.a.very.long.synthetic.mailbox.name@example.edu';
+const sharedEmail = 'synthetic.course.registrar.shared.calendar.mailbox.for.testing@example.edu';
 const syllabus = {
   paragraphs: ['PHA9999 - Synthetic Course', 'COURSE COORDINATOR: Ada Faculty, PharmD', `Email: ${email}`, 'Fall 2026', 'Course Schedule'],
   table: [['Date', 'Time', 'Topic', 'Faculty'], ['9/21/2026', '9:00 AM - 10:00 AM', topic, 'Ada Faculty'],
@@ -48,13 +49,17 @@ for (const width of [1280, 640]) {
     expect(await dialog.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
     expect(await spill(page, [['preview text', '#modalContent *', '#modalContent']])).toEqual({ ...none, 'preview text': 0 });
     await page.keyboard.press('Escape');
+    // A long shared calendar email is shown on the export screen next to the event-title example.
+    await page.locator('#sharedEmail').fill(sharedEmail);
 
     // Step 4: export cards and the event-title example stay inside their cards.
     await page.locator('#toExport').click();
     await expect(page.locator('#titleExample')).toContainText('Microbiology');
     expect(await spill(page, [['export cards', '#directExportList .cb-export-person', '#directExportList'],
       ['export text', '#directExportList .cb-export-person *', '#directExportList .cb-export-person'],
-      ['title example', '#titleExample', '#screen-export .cb-validation']]))
-      .toEqual({ ...none, 'export cards': 0, 'export text': 0, 'title example': 0 });
+      ['title example', '#titleExample', '#screen-export .ft-card-soft'],
+      ['shared calendar', '#sharedExportDesc', '#screen-export .ft-card-soft']]))
+      .toEqual({ ...none, 'export cards': 0, 'export text': 0, 'title example': 0, 'shared calendar': 0 });
+    await expect(page.locator('#sharedExportDesc')).toContainText(sharedEmail);
   });
 }
