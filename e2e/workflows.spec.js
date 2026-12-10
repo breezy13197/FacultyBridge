@@ -264,3 +264,42 @@ test('SyllabusBridge reads CO-numbered outcomes and colon-free policy headings',
   await expect(page.locator('#mClos')).toHaveText('2');
   await expect(page.locator('#mPlos')).toHaveText('2');
 });
+
+// RFC 5545 §3.1: a calendar file line may be at most 75 bytes; longer content lines are split
+// ("folded") with CRLF + one space, and calendar apps rejoin them. Strict apps such as Outlook may
+// cut off or reject unfolded lines. Folding must count UTF-8 bytes, never split a character (the
+// en dash and Greek letters are multi-byte) or an escape such as "\,", and must not change content.
+test('CalendarBridge folds calendar lines at 75 bytes without changing their content', async ({ page, openTool }) => {
+  const topic = 'β-Lactam antibiotics, part 2: penicillins; cephalosporins – mechanisms of resistance and dosing in renal impairment';
+  const syllabus = { paragraphs: ['PHA9999 - Synthetic Course', 'COURSE COORDINATOR: Ada Faculty, PharmD', 'Email: afaculty@example.edu', 'Fall 2026', 'Course Schedule'],
+    table: [['Date', 'Time', 'Topic', 'Faculty'], ['9/21/2026', '9:00 AM - 10:00 AM', topic, 'Ada Faculty'], ['9/23/2026', '9:00 AM - 10:00 AM', 'Enzymes', 'Ada Faculty'],
+      ['9/28/2026', '9:00 AM - 10:00 AM', 'Hemoglobin', 'Ada Faculty']] };
+  const sourceName = 'PHA9999 Synthetic Course Syllabus – Fall 2026 – revised schedule with long file name.docx';
+  await openTool('calendarbridge');
+  await page.locator('#fileInput').setInputFiles({ name: sourceName, mimeType: DOCX_MIME, buffer: await syntheticDocx(syllabus) });
+  await expect(page.locator('#screen-review')).toBeVisible();
+  await page.locator('#toFaculty').click();
+  await page.locator('#toExport').click();
+  const ics = (await downloadFrom(page, () => page.locator('#downloadSharedIcs').click())).text;
+
+  // Every line ends in CRLF and is at most 75 bytes; no character was split.
+  expect(ics.endsWith('\r\n')).toBe(true);
+  expect(ics.replace(/\r\n/g, '')).not.toMatch(/[\r\n]/);
+  expect(ics).not.toContain('\uFFFD');
+  const physical = ics.slice(0, -2).split('\r\n');
+  const tooLong = physical.filter(line => Buffer.byteLength(line, 'utf8') > 75);
+  expect(tooLong).toEqual([]);
+  // Long lines really were folded, and no fold lands inside an escape sequence.
+  expect(physical.filter(line => line.startsWith(' ')).length).toBeGreaterThan(0);
+  physical.forEach((line, i) => { if (line.startsWith(' ')) expect(physical[i - 1].replace(/\\\\/g, '')).not.toMatch(/\\$/); });
+
+  // Rejoining the folds gives back the full text exactly.
+  const lines = ics.replace(/\r\n[ \t]/g, '').split('\r\n');
+  const escaped = s => s.replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;');
+  expect(lines).toContain(`SUMMARY:${escaped(`PHA9999 – Synthetic Course: ${topic}`)}`);
+  expect(lines).toContain('SUMMARY:PHA9999 – Synthetic Course: Enzymes');
+  const descriptions = lines.filter(line => line.startsWith('DESCRIPTION:'));
+  expect(descriptions).toHaveLength(3);
+  for (const description of descriptions) expect(description.endsWith(`\\nSource: ${escaped(sourceName)}`)).toBe(true);
+  expect(lines.filter(line => line.startsWith('UID:'))).toHaveLength(3);
+});
