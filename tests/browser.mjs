@@ -145,7 +145,10 @@ try {
       await upload('duplicate.csv',csv.replace('bbaker','aable'));
       await page.waitForFunction(()=>document.getElementById('uploadStatus').textContent.includes('duplicate Username'));
       assert.equal(await page.evaluate(()=>students.length),4);assert.equal(await page.evaluate(()=>groups.length),2);
+      assert.equal(await page.getByRole('dialog').count(),0); // a rejected file asks nothing
       await upload('replacement.csv','Last Name,First Name,Username,Org Defined ID\nNew,Nina,nnew,00100\nOther,Omar,oother,00101\n');
+      // A valid replacement asks before clearing the current groups.
+      await page.getByRole('dialog',{name:'Open a new roster?'}).getByRole('button',{name:'Clear and open new roster'}).click();
       await page.waitForFunction(()=>fileName==='replacement.csv');
       assert.deepEqual(await page.evaluate(()=>[students.length,groups.length,constraints.length]),[2,0,0]);
       assert.equal(await page.locator('#downloadBright').isDisabled(),true);
