@@ -97,7 +97,11 @@ function courseStore(){try{return JSON.parse(localStorage.getItem('gradebridge_p
 function saveStore(v){localStorage.setItem('gradebridge_profiles_v6',JSON.stringify(v))}
 function migrateLegacyProfiles(){
   try{
-    if(localStorage.getItem('gradebridge_profiles_v6'))return;
+    const current=localStorage.getItem('gradebridge_profiles_v6');
+    // Every older course with a roster was carried over when the current copy was first made,
+    // so once that copy reads correctly, an older copy left behind holds only duplicates or
+    // courses faculty already deleted.
+    if(current){const parsed=JSON.parse(current);if(parsed&&typeof parsed==='object')localStorage.removeItem('gradebridge_profiles');return}
     const legacy=JSON.parse(localStorage.getItem('gradebridge_profiles')||'{}');
     const names=Object.keys(legacy);
     if(!names.length)return;
@@ -113,8 +117,22 @@ function migrateLegacyProfiles(){
         };
       }
     });
+    // Remove the older copy only after the new one is saved, so a failed save never loses it
+    // and a course deleted later cannot be carried over again. Entries without a roster cannot be used.
     if(Object.keys(migrated).length)saveStore(migrated);
+    localStorage.removeItem('gradebridge_profiles');
   }catch(e){console.warn('Legacy profile migration skipped',e)}
+}
+// Earlier versions may have left their copy behind, so deleting must clear it too.
+function forgetLegacyCourse(name){
+  try{
+    const raw=localStorage.getItem('gradebridge_profiles');if(raw==null)return;
+    const legacy=JSON.parse(raw);
+    if(!legacy||typeof legacy!=='object'||!Object.prototype.hasOwnProperty.call(legacy,name))return;
+    delete legacy[name];
+    if(Object.keys(legacy).length)localStorage.setItem('gradebridge_profiles',JSON.stringify(legacy));
+    else localStorage.removeItem('gradebridge_profiles');
+  }catch(e){console.warn('Older saved copy could not be updated',e)}
 }
 function ageDays(iso){if(!iso)return Infinity;return Math.floor((Date.now()-new Date(iso).getTime())/86400000)}
 function detectCourseName(filename){return filename.replace(/\.[^.]+$/,'').replace(/_GradesExport.*$/i,'').replace(/[-_]+/g,' ').replace(/\s+/g,' ').trim()||'Course'}
@@ -409,7 +427,7 @@ function renderSavedModal(){
   names.forEach(name=>{const p=store[name],days=ageDays(p.savedAt),row=document.createElement('div');row.className='course-row';
     const info=document.createElement('div');info.innerHTML=`<strong>${safe(name)}</strong><small>${p.roster?.length||0} students • saved ${days} day${days===1?'':'s'} ago${days>60?' • roster age warning':''}</small>`;
     const acts=document.createElement('div');acts.className='row-actions';const use=document.createElement('button');use.className='mini mini-primary';use.textContent='Use';use.onclick=()=>{savedDialog.close();switchSavedCourse(name)};
-    const del=document.createElement('button');del.className='mini mini-danger';del.textContent='Delete';del.onclick=async()=>{if(await FTDialog.confirm(`The saved roster and student mappings for "${name}" will be removed from this browser.`,{title:'Delete saved course?',confirmLabel:'Delete saved course',danger:true})){const s=courseStore();delete s[name];saveStore(s);if(activeSavedCourse===name)clearSavedSelection('deleted');populateSaved();renderSavedModal()}};
+    const del=document.createElement('button');del.className='mini mini-danger';del.textContent='Delete';del.onclick=async()=>{if(await FTDialog.confirm(`The saved roster and student mappings for "${name}" will be removed from this browser.`,{title:'Delete saved course?',confirmLabel:'Delete saved course',danger:true})){const s=courseStore();delete s[name];saveStore(s);forgetLegacyCourse(name);if(activeSavedCourse===name)clearSavedSelection('deleted');populateSaved();renderSavedModal()}};
     acts.append(use,del);row.append(info,acts);box.appendChild(row)
   })
 }
@@ -449,7 +467,7 @@ $('themeToggle').onclick=()=>applyTheme(document.body.classList.contains('dark')
 const helpDialog=FTDialog.manage($('helpModal')),savedDialog=FTDialog.manage($('savedModal'));
 $('helpBtn').onclick=()=>helpDialog.open($('helpBtn'));
 $('savedBtn').onclick=()=>{renderSavedModal();savedDialog.open($('savedBtn'))};
-$('deleteAllBtn').onclick=async()=>{if(await FTDialog.confirm('Every saved GradeBridge course profile and student mapping will be removed from this browser.',{title:'Delete all saved data?',confirmLabel:'Delete all saved data',danger:true})){localStorage.removeItem('gradebridge_profiles_v6');activeSavedCourse='';brightRows=[];brightHeaders=[];brightCols={};populateSaved();renderSavedModal();clearSavedSelection('deleted')}};
+$('deleteAllBtn').onclick=async()=>{if(await FTDialog.confirm('Every saved GradeBridge course profile and student mapping will be removed from this browser.',{title:'Delete all saved data?',confirmLabel:'Delete all saved data',danger:true})){localStorage.removeItem('gradebridge_profiles_v6');localStorage.removeItem('gradebridge_profiles');activeSavedCourse='';brightRows=[];brightHeaders=[];brightCols={};populateSaved();renderSavedModal();clearSavedSelection('deleted')}};
 // Unsaved work: matching decisions made since the review was built or the CSV was last downloaded.
 const gradeWork=FTUnsavedWork.track(()=>matches.length?matches.map(m=>[m.bi,m.excluded,m.matchConfirmed,m.matchStatus,m.scoreValue,m.scoreStatus]):null);
 
