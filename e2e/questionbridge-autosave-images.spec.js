@@ -106,4 +106,32 @@ test.describe('QuestionBridge autosave with large images', () => {
     await expect(page.locator('#restoredBanner')).not.toContainText('image');
     expect(await page.evaluate(() => state.questions[0].images[0].dataUrl.length)).toBe(small.length);
   });
+
+  // A Brightspace CSV can name an image file without including it. That reference has no image data
+  // on purpose and must survive a reload; it is not an image autosave left out.
+  test('image references from a Brightspace CSV are kept after a reload', async ({ page, openTool }) => {
+    await openTool('questionbridge');
+    const csv = ['NewQuestion,MC', 'QuestionText,Which synthetic structure is shown in the referenced figure?', 'Points,1',
+      'Image,images/synthetic-figure.png', 'Option,100,Structure one', 'Option,0,Structure two'].join('\n');
+    await page.locator('#fileInput').setInputFiles({ name: 'synthetic-brightspace.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
+    await expect(page.locator('#stem')).toHaveValue(/referenced figure/);
+    await expect(banner(page)).toBeHidden();
+
+    await page.reload();
+    const restored = page.locator('#restoredBanner');
+    await expect(restored).toContainText('Restored 1 question');
+    await expect(restored).not.toContainText('not restored');
+    await expect(restored).toHaveClass(/ft-notice-info/);
+    expect(await page.evaluate(() => state.questions[0].images.map(im => im.externalPath))).toEqual(['images/synthetic-figure.png']);
+  });
+
+  // Autosaves written before this change left out large images without labeling them.
+  test('an image left out by an earlier version is still reported after upgrading', async ({ page, openTool }) => {
+    await openTool('questionbridge');
+    await page.evaluate(q => localStorage.setItem('questionbridge-autosave', JSON.stringify({ schema: 'questionbridge', questions: [q] })),
+      question(1, [{ name: 'large.png', dataUrl: '' }]));
+    await page.reload();
+    await expect(page.locator('#restoredBanner')).toContainText('1 image was not restored');
+    expect(await page.evaluate(() => state.questions[0].images)).toEqual([]);
+  });
 });

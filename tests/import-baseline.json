@@ -4,7 +4,7 @@
   "gradebridge": "0e4e15736b09904fae204b14eae13bd459a6a13d8908486f70ac88f9d5ccff6e",
   "groupbridge": "d723a46d563243d71edd3497eda3328b73c1689b99346e18eadcc9b2622c5fb8",
   "itembridge": "66108487c722d6b706ed841af0ca7839b6129b5c70eba180f871fd9c035e584e",
-  "questionbridge": "29fc6dec6f756a256e6482c9fd730fd78507dbde20ef21a48d35bc441a109443",
+  "questionbridge": "c06772efbf1851179b4b4f85867b219a2456c466f42ca22897be373501a5c195",
   "syllabusbridge": "bd94db6ed84f56d44c252c498c05d2a34052c1982fab9bce94e5e55552963ecb",
   "packages/schedule-reader/schedule-reader.js": "f188790622a684b4d88d9065c7534ccd5331a1485ac64cd46c472ea5a839f3d3"
 }
