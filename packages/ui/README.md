@@ -5,7 +5,7 @@ A lightweight shared design system for Faculty Tools applications such as GradeB
 ## Contents
 
 - `themes.css` — centralized identity themes and compatibility aliases
-- `runtime.js` — shared theme preference, storage fallback (`FTStorage.persistent` is false when saves only last until the tab closes), and visible build identity
+- `runtime.js` — shared theme preference, storage fallback (`FTStorage.persistent` is false when saves only last until the tab closes), the save check (see below), and visible build identity
 - `dialog.js` — shared pop-up (`FTDialog`) and unsaved-work warning (`FTUnsavedWork`)
 - `tokens.css` — colors, type scale, spacing, radii, shadows, layout, dark-mode tokens
 - `components.css` — reusable Faculty Tools UI components
@@ -40,6 +40,8 @@ Then use shared classes:
 ```
 
 ## Pop-ups and unsaved work
+
+`FTStorage.save(key, value)` saves to browser storage and reads the value back. It returns `'saved'`, `'temporary'` (only until the tab closes) or `'failed'` (for example, storage is full), and it never throws.
 
 Load `dialog.js` after `runtime.js`. It replaces the browser's built-in `alert()`, `confirm()`, and `prompt()` boxes with one shared pop-up that matches the tool's theme, is announced to screen readers, closes with Escape, and returns focus afterward.
 
