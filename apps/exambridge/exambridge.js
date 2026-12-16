@@ -96,7 +96,9 @@
   function saveSession(){
     const key=sessionKey(); if(!key) return;
     const notes=$('#reportNotes')?.value || '';
-    try { localStorage.setItem(key, JSON.stringify({exceptions:state.exceptions,notes,updatedAt:new Date().toISOString()})); } catch {}
+    saveResult=FTStorage.save(key, JSON.stringify({exceptions:state.exceptions,notes,updatedAt:new Date().toISOString()}));
+    // An earlier copy left behind would come back after a reload as if it were current.
+    if(saveResult==='failed') try { localStorage.removeItem(key); } catch {}
     updateUnsavedNotice();
   }
   // Exception approvals and report notes are the only work faculty enter here.
@@ -106,14 +108,18 @@
     const exceptionEntered=Object.values(state.exceptions).some(ex=>ex && (ex.approved || ex.authority || (ex.note||'').trim()));
     return exceptionEntered || !!($('#reportNotes')?.value||'').trim();
   }
-  // When the browser blocks storage, the shared runtime keeps "saved" work in a
-  // temporary in-memory copy that is lost when the tab closes. Warn before leaving
-  // and say so on the page instead of implying it is kept.
-  const storageIsTemporary=()=>!(window.FTStorage?.persistent ?? true);
-  FTUnsavedWork.watch(()=>storageIsTemporary() && hasEnteredWork());
-  let unsavedNotice=null;
+  // FTStorage.save reports what the last save really did. When the browser blocks
+  // storage ('temporary') the work is only in a copy that is lost when the tab
+  // closes; when the save fails ('failed', for example storage is full) nothing
+  // was kept. Either way, warn before leaving and say so on the page instead of
+  // implying the work is kept.
+  const startingSaveResult=()=>(window.FTStorage?.persistent ?? true)?'saved':'temporary';
+  let saveResult=startingSaveResult();
+  const workAtRisk=()=>saveResult!=='saved' && hasEnteredWork();
+  FTUnsavedWork.watch(workAtRisk);
+  let unsavedNotice=null,noticeKind='';
   function updateUnsavedNotice(){
-    const show=storageIsTemporary() && hasEnteredWork();
+    const show=workAtRisk();
     if(!unsavedNotice){
       if(!show) return;
       unsavedNotice=document.createElement('div');
@@ -123,15 +129,17 @@
       $('#resultsView .eb-file-meta').after(unsavedNotice);
     }
     const shown=!unsavedNotice.classList.contains('eb-hidden');
-    if(show===shown) return;
+    if(show===shown && (!show || noticeKind===saveResult)) return;
+    noticeKind=show?saveResult:'';
     unsavedNotice.classList.toggle('eb-hidden',!show);
     // Fill the live region only after it is visible so screen readers announce it.
     unsavedNotice.textContent='';
     if(show) setTimeout(()=>{
       if(unsavedNotice.classList.contains('eb-hidden') || unsavedNotice.textContent) return;
       const strong=document.createElement('strong');
-      strong.textContent='Your exceptions and report notes are only in this tab.';
-      unsavedNotice.append(strong,' This browser is not keeping a copy, so they will be lost if you close or reload this tab. Use “Print / Save PDF report” to keep a record.');
+      const failed=saveResult==='failed';
+      strong.textContent=failed?'Your exceptions and report notes could not be saved.':'Your exceptions and report notes are only in this tab.';
+      unsavedNotice.append(strong,` ${failed?'This browser’s storage may be full':'This browser is not keeping a copy'}, so they will be lost if you close or reload this tab. Use “Print / Save PDF report” to keep a record.`);
     },50);
   }
   function restoreSession(){
@@ -147,8 +155,10 @@
   async function requestReset(){
     if(state.exam){
       saveSession();
-      if(storageIsTemporary() && hasEnteredWork()){
-        const msg='Your exceptions and report notes will be lost when this tab is closed or reloaded, because this browser is not keeping a copy. Use “Print / Save PDF report” first if you need a record.';
+      if(workAtRisk()){
+        const msg=saveResult==='failed'
+          ? 'Your exceptions and report notes could not be saved (this browser’s storage may be full), so they will be lost if you continue. Use “Print / Save PDF report” first if you need a record.'
+          : 'Your exceptions and report notes will be lost when this tab is closed or reloaded, because this browser is not keeping a copy. Use “Print / Save PDF report” first if you need a record.';
         if(!await FTDialog.confirm(msg,{title:'Choose another exam?',confirmLabel:'Clear and choose another exam',danger:true})) return;
       } else {
         const msg=hasEnteredWork()
@@ -160,7 +170,7 @@
     resetApp();
   }
   function resetApp(){
-    state.exam=null; state.filter='all'; state.facultyFilter='all'; state.exceptions={}; fileInput.value='';
+    state.exam=null; state.filter='all'; state.facultyFilter='all'; state.exceptions={}; fileInput.value=''; saveResult=startingSaveResult();
     if($('#reportNotes')) $('#reportNotes').value='';
     updateUnsavedNotice();
     $('#resultsView').classList.add('eb-hidden'); $('#uploadView').classList.remove('eb-hidden');

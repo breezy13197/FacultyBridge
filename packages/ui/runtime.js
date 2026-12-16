@@ -38,7 +38,28 @@
    * only reach the temporary in-memory store above, so work must be warned
    * about and saved to a file instead.
    */
-  window.FTStorage = Object.freeze({ persistent: persistent.localStorage, sessionPersistent: persistent.sessionStorage });
+  /*
+   * FTStorage.save(key, value) answers "did the save actually work?". Storage
+   * that could be read at startup can still refuse a write later: it can be
+   * full, or a managed browser can allow reading but not writing. The save is
+   * read back to confirm it, and the result is one of:
+   *   'saved'     - kept in this browser, still there after the tab closes
+   *   'temporary' - storage is blocked, so it lasts only until the tab closes
+   *   'failed'    - not kept at all (for example, storage is full)
+   * It never throws, so a failed save cannot stop the rest of a tool. Each
+   * tool decides what to tell faculty and how they can keep their work.
+   */
+  const save = (key, value) => {
+    try {
+      const text = String(value);
+      localStorage.setItem(key, text);
+      if (localStorage.getItem(key) !== text) return 'failed';
+      return persistent.localStorage ? 'saved' : 'temporary';
+    } catch (_) {
+      return 'failed';
+    }
+  };
+  window.FTStorage = Object.freeze({ persistent: persistent.localStorage, sessionPersistent: persistent.sessionStorage, save });
   const root = document.documentElement;
   try {
     let theme = localStorage.getItem('ft-theme');

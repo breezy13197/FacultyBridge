@@ -94,7 +94,8 @@ function existingPointItems(headers){
 }
 function sortedBrightIndices(){return brightRows.map((b,i)=>({b,i})).sort((x,y)=>{const l=normName(x.b[brightCols.last]).localeCompare(normName(y.b[brightCols.last]));return l!==0?l:normName(x.b[brightCols.first]).localeCompare(normName(y.b[brightCols.first]))}).map(x=>x.i)}
 function courseStore(){try{return JSON.parse(localStorage.getItem('gradebridge_profiles_v6')||'{}')}catch{return {}}}
-function saveStore(v){localStorage.setItem('gradebridge_profiles_v6',JSON.stringify(v))}
+// Returns 'saved', 'temporary' (only until the tab closes) or 'failed'; see FTStorage.save.
+function saveStore(v){return FTStorage.save('gradebridge_profiles_v6',JSON.stringify(v))}
 function migrateLegacyProfiles(){
   try{
     const current=localStorage.getItem('gradebridge_profiles_v6');
@@ -119,7 +120,7 @@ function migrateLegacyProfiles(){
     });
     // Remove the older copy only after the new one is saved, so a failed save never loses it
     // and a course deleted later cannot be carried over again. Entries without a roster cannot be used.
-    if(Object.keys(migrated).length)saveStore(migrated);
+    if(Object.keys(migrated).length&&saveStore(migrated)==='failed')return;
     localStorage.removeItem('gradebridge_profiles');
   }catch(e){console.warn('Legacy profile migration skipped',e)}
 }
@@ -394,16 +395,19 @@ async function prepareAudit(){
     const unresolved=matches.filter(needsAttention);if(unresolved.length)errors.push(`${unresolved.length} ExamSoft record${unresolved.length===1?' still needs':'s still need'} resolution.`);
     const seen=new Set();matches.filter(m=>!m.excluded&&m.matchConfirmed).forEach(m=>{if(m.bi==null)errors.push(`${studentName(m)} has no Brightspace assignment.`);else{const id=brightRows[m.bi][brightCols.org];if(seen.has(id))errors.push(`Brightspace student ${id} is assigned more than once.`);seen.add(id)}});
     if(errors.length){$('reviewStatus').innerHTML=`<div class="status bad"><strong>Cannot prepare final audit.</strong><br>${errors.map(safe).join('<br>')}</div>`;return}
+    let rememberWarning='';
     if($('saveProfile').checked){
       const name=$('profileName').value.trim();if(!name){$('reviewStatus').innerHTML='<div class="status bad">Enter a saved-course profile name that includes the course and academic term, or turn off saving.</div>';return}
       const store=courseStore();if(store[name]&&!await FTDialog.confirm(`A saved course named "${name}" already exists. Replace it with the current roster and mappings?`,{title:'Replace saved course?',confirmLabel:'Replace saved course'}))return;
       const map={};matches.filter(m=>!m.excluded&&m.matchConfirmed&&m.bi!=null).forEach(m=>map[m.e[examCols.id]]=brightRows[m.bi][brightCols.org]);
       store[name]={savedAt:new Date().toISOString(),roster:brightRows.map(b=>({OrgDefinedId:b[brightCols.org],'First Name':b[brightCols.first],'Last Name':b[brightCols.last]})),map,gradeItems:[...new Set(gradeItems.concat([grade]))]};
-      saveStore(store);activeSavedCourse=name;populateSaved();
+      const replacing=!!courseStore()[name],saved=saveStore(store);
+      if(saved==='failed')rememberWarning=replacing?`"${name}" was not updated, because this browser could not save it (its storage may be full). The earlier saved copy is unchanged. This does not affect the grades below. Next time, upload the Brightspace file again instead of using the saved copy.`:`"${name}" was not remembered, because this browser could not save it (its storage may be full). This does not affect the grades below. Next time, upload the Brightspace file again.`;
+      else{activeSavedCourse=name;populateSaved();if(saved==='temporary')rememberWarning=`"${name}" is remembered only until this tab is closed, because this browser is blocking saved data. Next time, upload the Brightspace file again.`}
     }
     const included=matches.filter(m=>!m.excluded&&m.matchConfirmed&&m.bi!=null);
     outputRows=[['OrgDefinedId',`${grade} Points Grade`,'End-of-Line Indicator'],...included.map(m=>[brightRows[m.bi][brightCols.org],m.scoreValue,'#'])];
-    auditWarnings=[...percentageWarnings(max)];
+    auditWarnings=[...percentageWarnings(max)];if(rememberWarning)auditWarnings.push(rememberWarning);
     const bonus=bonusWarnings(max);if(bonus.length)auditWarnings.push(`Bonus/over-maximum scores detected: ${bonus.join('; ')}. GradeBridge will preserve these raw ExamSoft points.`);
     const old=activeSavedCourse?ageDays(courseStore()[activeSavedCourse]?.savedAt):0;if(activeSavedCourse&&old>60)auditWarnings.push(`The saved Brightspace roster is ${old} days old. Consider uploading a fresh Brightspace export before importing grades.`);
     renderAudit(grade,max,included);
@@ -427,7 +431,7 @@ function renderSavedModal(){
   names.forEach(name=>{const p=store[name],days=ageDays(p.savedAt),row=document.createElement('div');row.className='course-row';
     const info=document.createElement('div');info.innerHTML=`<strong>${safe(name)}</strong><small>${p.roster?.length||0} students • saved ${days} day${days===1?'':'s'} ago${days>60?' • roster age warning':''}</small>`;
     const acts=document.createElement('div');acts.className='row-actions';const use=document.createElement('button');use.className='mini mini-primary';use.textContent='Use';use.onclick=()=>{savedDialog.close();switchSavedCourse(name)};
-    const del=document.createElement('button');del.className='mini mini-danger';del.textContent='Delete';del.onclick=async()=>{if(await FTDialog.confirm(`The saved roster and student mappings for "${name}" will be removed from this browser.`,{title:'Delete saved course?',confirmLabel:'Delete saved course',danger:true})){const s=courseStore();delete s[name];saveStore(s);forgetLegacyCourse(name);if(activeSavedCourse===name)clearSavedSelection('deleted');populateSaved();renderSavedModal()}};
+    const del=document.createElement('button');del.className='mini mini-danger';del.textContent='Delete';del.onclick=async()=>{if(await FTDialog.confirm(`The saved roster and student mappings for "${name}" will be removed from this browser.`,{title:'Delete saved course?',confirmLabel:'Delete saved course',danger:true})){const s=courseStore();delete s[name];if(saveStore(s)==='failed'){await FTDialog.alert(`"${name}" is still in your saved courses, because this browser could not save the change. If this keeps happening, clearing this site’s saved data in your browser settings removes it, but that also removes your other saved courses and any work saved in other FacultyBridge tools.`,{title:'Course not deleted'});return}forgetLegacyCourse(name);if(activeSavedCourse===name)clearSavedSelection('deleted');populateSaved();renderSavedModal()}};
     acts.append(use,del);row.append(info,acts);box.appendChild(row)
   })
 }
