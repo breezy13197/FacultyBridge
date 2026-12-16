@@ -14,7 +14,8 @@ explicit publication after sign-off.
 3. Complete representative private course-file regression and managed-machine /
    receiving-system checks for that commit, or record any explicitly accepted
    exceptions. Keep sensitive evidence private.
-4. Start a release record from [the template](release-record-template.md).
+4. Start a release record from [the template](release-record-template.md) and keep it in
+   `docs/releases/facultybridge-v<suiteVersion>.md`.
    Preserve the previous known-good distribution for recovery.
 
 ## Request a draft build
