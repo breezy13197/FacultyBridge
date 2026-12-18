@@ -8,16 +8,16 @@ records, exams, private reports, or confidential filenames/paths here: record on
 | Field | Value |
 |---|---|
 | Owner / reviewer / date | _Open_ |
-| Exact commit SHA / PRs | _Open: the main commit after PR #92 merges._ Changes since suite 1.6.0 include PRs #87 (GradeBridge deletion), #88 (CalendarBridge ZIP), #89 (QuestionBridge autosave images), #90 (GroupBridge confirmations), #91 (shared save check), #92 (versions) |
+| Exact commit SHA / PRs | Candidate: main at `8f33482` (PR #92 merged 2026-12-17). Changes since suite 1.6.0 include PRs #87 (GradeBridge deletion), #88 (CalendarBridge ZIP), #89 (QuestionBridge autosave images), #90 (GroupBridge confirmations), #91 (shared save check), #92 (versions) |
 | Suite / UI / affected tool versions | Suite 1.7.0, UI 1.4.0. FacultyBridge 1.3.1, CalendarBridge 7.6.0, ExamBridge 1.9.0, GradeBridge 6.1.0, GroupBridge 1.3.0, ItemBridge 1.10, QuestionBridge 4.2, SyllabusBridge 2.6.0 (all tools changed) |
 | Tag and draft/published release URL | _Open._ Tag `facultybridge-v1.7.0` not created. This is the first release made with the tag workflow; no earlier `facultybridge-v*` tag or GitHub Release exists |
 | Changed behavior | See "Release notes for faculty" below |
-| `verify` / `test` run and reviewed results | _Open for the release commit._ On PR #92's branch (commit d96274a): Chromium site + standalone 652 passed, 2 skipped (private-fixture tests); `npm run check` 45/45; smoke 24/24; lint clean. Firefox/WebKit results come from CI |
-| Private regression evidence reference (safe description only) | _Open_ (`npm run test:e2e:local` and section 4 of the release checklist) |
-| Browser / OS / managed-machine checks | _Open_ (managed Windows/Edge, offline standalone copies) |
+| `verify` / `test` run and reviewed results | Main at `8f33482`: `verify` and `test` (all six browser projects) passed in GitHub Actions. Earlier, on PR #92's branch (commit d96274a), local Chromium site + standalone: 652 passed, 2 skipped (private-fixture tests); `npm run check` 45/45; smoke 24/24; lint clean. _Open:_ the tag workflow reruns these on the tagged commit |
+| Private regression evidence reference (safe description only) | 2026-12-18, owner: `npm run test:e2e:local` passed 51 of 51 tests with the owner's local course files. Results kept on the owner's computer, not in this repository. _Open:_ the hands-on content checks in section 4 of the release checklist |
+| Browser / OS / managed-machine checks | 2026-12-18, owner, Microsoft Edge on Windows (8 CPUs), standalone builds: storage-reload probe at 1 worker lost **0 of 320** saves (passes the gate); at 8 workers lost **6 of 2560** (CalendarBridge 2, GradeBridge 2, GroupBridge 2, others 0), recorded as a known issue below. _Open:_ offline standalone workflow with the network off |
 | Receiving-system import checks | _Open_ (Brightspace grades and groups, ExamSoft, Outlook/Google Calendar import of a ZIP calendar file) |
 | Distribution URL and formats | _Open_ (website ZIP and standalone ZIP from the draft release) |
-| Known issues / impact / workaround / owner | QuestionBridge: if an autosave fails after an earlier one succeeded, the next visit can restore the older autosave. Workaround: use Save project. Pre-existing; follow-up not yet scheduled |
+| Known issues / impact / workaround / owner | QuestionBridge: if an autosave fails after an earlier one succeeded, the next visit can restore the older autosave. Workaround: use Save project. Pre-existing; follow-up not yet scheduled<br>Storage under heavy load (issue #50): when the computer is very busy and a downloaded (standalone) copy is reloaded or closed the instant after a change, that last change can occasionally be lost (6 of 2560 in the 8-worker probe, none in normal use at 1 worker). Workaround: wait a moment after a change before closing or reloading, and save project files or reports for work that matters. The shared save check cannot catch this, because the browser reports the save as kept |
 | Accepted exceptions / rationale / approver | _None recorded_ |
 | Previous known-good release and replacement plan | _Open._ No earlier tagged release; record which copies colleagues use now (suite 1.6.0 builds) and how they will replace them |
 
@@ -47,5 +47,7 @@ Follow [RELEASING.md](../RELEASING.md) and [RELEASE-CHECKLIST.md](../RELEASE-CHE
 - **ItemBridge 1.10:** Shows each question's ItemID.
 - **QuestionBridge 4.2:** Reads more ExamSoft, Word and Poll Everywhere formats. Opens a saved project only if the whole file checks out. Warns when autosave can't keep a large image.
 - **SyllabusBridge 2.6.0:** Keeps every date in shared-topic rows, and keeps the open syllabus if a replacement upload fails.
+
+**Known issue:** on a very busy computer, a change made the instant before you close or reload a downloaded copy can occasionally be lost. Wait a moment after a change before closing, and save a project file or report for work that matters.
 
 **If you use a downloaded copy:** before switching, save any work in progress to a file (for example, Save project in QuestionBridge or CalendarBridge, or the PDF report in ExamBridge), because a new copy may not see what the old copy kept in the browser. Then download the new files and delete the old ones.
