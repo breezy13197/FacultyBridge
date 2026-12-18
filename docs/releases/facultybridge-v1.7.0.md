@@ -8,7 +8,7 @@ records, exams, private reports, or confidential filenames/paths here: record on
 | Field | Value |
 |---|---|
 | Owner / reviewer / date | _Open_ |
-| Exact commit SHA / PRs | Candidate: main at `8f33482` (PR #92 merged 2026-12-17). Changes since suite 1.6.0 include PRs #87 (GradeBridge deletion), #88 (CalendarBridge ZIP), #89 (QuestionBridge autosave images), #90 (GroupBridge confirmations), #91 (shared save check), #92 (versions) |
+| Exact commit SHA / PRs | Candidate: main after this record's update merges. Its code is the same as `8f33482` (PR #92, merged 2026-12-17); the record update changes only this file. Tag that newer main commit. Changes since suite 1.6.0 include PRs #87 (GradeBridge deletion), #88 (CalendarBridge ZIP), #89 (QuestionBridge autosave images), #90 (GroupBridge confirmations), #91 (shared save check), #92 (versions) |
 | Suite / UI / affected tool versions | Suite 1.7.0, UI 1.4.0. FacultyBridge 1.3.1, CalendarBridge 7.6.0, ExamBridge 1.9.0, GradeBridge 6.1.0, GroupBridge 1.3.0, ItemBridge 1.10, QuestionBridge 4.2, SyllabusBridge 2.6.0 (all tools changed) |
 | Tag and draft/published release URL | _Open._ Tag `facultybridge-v1.7.0` not created. This is the first release made with the tag workflow; no earlier `facultybridge-v*` tag or GitHub Release exists |
 | Changed behavior | See "Release notes for faculty" below |
